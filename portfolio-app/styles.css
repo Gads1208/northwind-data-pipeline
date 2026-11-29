@@ -2,35 +2,48 @@
    Design Tokens & CSS Variables
    ========================================================================== */
 :root {
-  /* Color Palette */
-  --bg-primary: #07090e;
-  --bg-secondary: #0d111a;
-  --bg-card: rgba(17, 24, 39, 0.7);
-  --bg-card-hover: rgba(30, 41, 59, 0.85);
-  --bg-glass: rgba(15, 23, 42, 0.65);
-  
-  /* Accent Gradients & Colors */
-  --accent-indigo: #6366f1;
-  --accent-violet: #8b5cf6;
-  --accent-cyan: #06b6d4;
-  --accent-emerald: #10b981;
-  --accent-amber: #f59e0b;
-  --accent-rose: #f43f5e;
-  
-  --gradient-accent: linear-gradient(135deg, #6366f1 0%, #06b6d4 100%);
-  --gradient-card: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 100%);
-  --gradient-border: linear-gradient(135deg, rgba(99, 102, 241, 0.4), rgba(6, 182, 212, 0.1), rgba(255, 255, 255, 0.05));
+  /* KAIRON AI Futuristic Obsidian, Solar Amber Gold & Ember Palette */
+  --bg-primary: #070605;
+  --bg-secondary: #0e0c0a;
+  --bg-card: rgba(16, 14, 11, 0.78);
+  --bg-card-hover: rgba(24, 20, 16, 0.9);
+  --bg-glass: rgba(12, 10, 8, 0.76);
+
+  /* Accent Gradients & Colors (KAIRON Gold + Ember Orange) */
+  --kairon-gold: #fbb540;
+  --kairon-gold-hover: #ffc75f;
+  --kairon-ember: #f0653b;
+  --kairon-ivory: #f7f5ee;
+  --kairon-obsidian: #0a0908;
+
+  --accent-indigo: #fbb540;
+  --accent-violet: #f0653b;
+  --accent-cyan: #fbb540;
+  --accent-emerald: #fbb540;
+  --accent-amber: #fbb540;
+  --accent-rose: #f0653b;
+
+  --gradient-accent: linear-gradient(135deg, #fbb540 0%, #f0653b 100%);
+  --gradient-card: linear-gradient(180deg, rgba(251, 181, 64, 0.05) 0%, rgba(255, 255, 255, 0) 100%);
+  --gradient-border: linear-gradient(135deg, rgba(251, 181, 64, 0.42), rgba(240, 101, 59, 0.16), rgba(255, 255, 255, 0.05));
 
   /* Text Colors */
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --text-faint: #64748b;
+  --text-main: #f7f5ee;
+  --text-secondary: #b9b3a7;
+  --text-muted: #a39e93;
+  --text-faint: #6f6a61;
 
   /* Borders & Shadows */
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-active: rgba(99, 102, 241, 0.5);
-  --shadow-glow: 0 0 40px -10px rgba(99, 102, 241, 0.3);
-  --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-active: rgba(251, 181, 64, 0.55);
+  --shadow-glow: 0 0 36px -8px rgba(251, 181, 64, 0.32);
+  --shadow-card: 0 14px 36px -12px rgba(0, 0, 0, 0.65);
+
+  /* Radius Helpers */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-full: 999px;
 
   /* Fonts */
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -1606,9 +1619,13 @@ body {
   color: #c7d2fe;
 }
 .cert-pill::before {
-  content: "★";
-  color: var(--accent-amber);
-  font-size: 0.8rem;
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--kairon-gold);
+  box-shadow: 0 0 8px rgba(251, 181, 64, 0.7);
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
@@ -3513,5 +3530,630 @@ body {
   .reveal-fx {
     opacity: 1;
     transform: none;
+  }
+}
+
+
+/* ==========================================================================
+   KAIRON AI FUTURISTIC THEME — Obsidian Carbon, Solar Gold (#FBB540) & Ember (#F0653B)
+   ========================================================================== */
+body {
+  background-color: #070605;
+  background-image:
+    radial-gradient(rgba(251, 181, 64, 0.085) 1px, transparent 1px),
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(251, 181, 64, 0.08), transparent 62%);
+  background-size: 28px 28px, 100% 100%;
+  background-attachment: fixed;
+  color: #f7f5ee;
+}
+
+.glow-1 {
+  background: radial-gradient(circle, rgba(251, 181, 64, 0.11) 0%, transparent 70%);
+}
+.glow-2 {
+  background: radial-gradient(circle, rgba(240, 101, 59, 0.09) 0%, transparent 70%);
+}
+.glow-3 {
+  background: radial-gradient(circle, rgba(251, 181, 64, 0.08) 0%, transparent 70%);
+}
+
+/* Top Scroll Progress Beam & Cursor Spotlight */
+.scroll-progress-bar {
+  background: linear-gradient(90deg, #f0653b 0%, #fbb540 58%, #fef3c7 100%);
+  box-shadow: 0 0 14px rgba(251, 181, 64, 0.72);
+}
+.cursor-spotlight {
+  background: radial-gradient(circle, rgba(251, 181, 64, 0.11) 0%, rgba(240, 101, 59, 0.04) 42%, transparent 72%);
+}
+
+/* Minimalist Futuristic Geometric SVG Icons (Zero Emojis) */
+.ui-svg-icon {
+  width: 18px;
+  height: 18px;
+  color: #fbb540;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+.item-emoji {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+.section-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: rgba(251, 181, 64, 0.1);
+  border: 1px solid rgba(251, 181, 64, 0.28);
+  margin-right: 8px;
+  vertical-align: -4px;
+}
+.section-icon-wrap .ui-svg-icon {
+  width: 15px;
+  height: 15px;
+}
+.layer-code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #fbb540;
+  background: rgba(251, 181, 64, 0.1);
+  border: 1px solid rgba(251, 181, 64, 0.32);
+  border-radius: 6px;
+  padding: 2px 7px;
+  min-width: 30px;
+}
+.feature-check {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  background: #fbb540;
+  box-shadow: 0 0 10px rgba(251, 181, 64, 0.65);
+  margin-top: 7px;
+  flex-shrink: 0;
+}
+.node-icon,
+.skill-icon-box,
+.challenge-icon,
+.comp-icon,
+.highlight-icon,
+.jev-spec-icon,
+.gitdigest-feature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.node-icon .ui-svg-icon {
+  width: 20px;
+  height: 20px;
+}
+.skill-icon-box {
+  background: rgba(251, 181, 64, 0.08);
+  border: 1px solid rgba(251, 181, 64, 0.24);
+  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+}
+.challenge-icon,
+.comp-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(240, 101, 59, 0.1);
+  border: 1px solid rgba(240, 101, 59, 0.28);
+  margin-bottom: 12px;
+}
+.challenge-icon .ui-svg-icon,
+.comp-icon .ui-svg-icon {
+  color: #f0653b;
+  width: 19px;
+  height: 19px;
+}
+.highlight-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: rgba(251, 181, 64, 0.09);
+  border: 1px solid rgba(251, 181, 64, 0.24);
+  flex-shrink: 0;
+}
+.jev-spec-icon,
+.gitdigest-feature-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: rgba(251, 181, 64, 0.08);
+  border: 1px solid rgba(251, 181, 64, 0.22);
+  flex-shrink: 0;
+  padding-top: 0;
+}
+
+/* ==========================================================================
+   KAIRON EXACT TWO-TIER PILL BUTTON SYSTEM
+   Tier 1 (Primary): Solid Solar Amber Gold #FBB540 + Deep Obsidian #0A0908 text
+   Tier 2 (Secondary): Obsidian Glass Outline Pill + Crisp White #F7F5EE text
+   ========================================================================== */
+.btn,
+.editorial-pill-btn,
+.contact-btn,
+.email-action-btn,
+.email-copy-btn,
+.nav-dropdown-trigger,
+.showcase-tab-btn,
+.btn-scenario {
+  border-radius: 999px;
+  letter-spacing: -0.01em;
+}
+
+/* TIER 1 — Primary Solid Solar Gold Pill (#FBB540 / #0A0908) */
+.btn-primary,
+.btn-ai-nav,
+.editorial-pill-btn.editorial-pill-ai,
+.car-project-actions .btn-neural,
+.telegram-project-actions .btn-telegram,
+.jev-project-actions .btn-jev,
+.gitdigest-project-actions .btn-gitdigest,
+.ai-fab-btn,
+.ai-send-btn,
+.email-action-gmail,
+.showcase-tab-btn.active,
+.btn-scenario.active {
+  background: #fbb540;
+  background-image: linear-gradient(135deg, #ffc458 0%, #fbb540 55%, #f5a623 100%);
+  color: #0a0908;
+  border: 1px solid #fbb540;
+  font-weight: 700;
+  box-shadow: 0 8px 26px rgba(251, 181, 64, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btn-primary svg,
+.btn-ai-nav svg,
+.editorial-pill-btn.editorial-pill-ai svg,
+.car-project-actions .btn-neural svg,
+.telegram-project-actions .btn-telegram svg,
+.jev-project-actions .btn-jev svg,
+.gitdigest-project-actions .btn-gitdigest svg,
+.ai-fab-btn .ui-svg-icon,
+.ai-send-btn svg,
+.showcase-tab-btn.active svg {
+  color: #0a0908;
+}
+
+.btn-primary:hover,
+.btn-ai-nav:hover,
+.editorial-pill-btn.editorial-pill-ai:hover,
+.car-project-actions .btn-neural:hover,
+.telegram-project-actions .btn-telegram:hover,
+.jev-project-actions .btn-jev:hover,
+.gitdigest-project-actions .btn-gitdigest:hover,
+.ai-fab-btn:hover,
+.ai-send-btn:hover,
+.email-action-gmail:hover,
+.showcase-tab-btn.active:hover,
+.btn-scenario.active:hover {
+  background: #ffc75f;
+  background-image: linear-gradient(135deg, #ffd175 0%, #ffc24d 100%);
+  color: #0a0908;
+  border-color: #ffd175;
+  box-shadow: 0 12px 34px rgba(251, 181, 64, 0.44), 0 0 22px rgba(240, 101, 59, 0.2);
+  transform: translateY(-2px);
+  filter: none;
+}
+
+/* TIER 2 — Secondary Dark Obsidian Outline Pill (#0E0C0A + Hairline White Border + #F7F5EE text) */
+.btn-secondary,
+.btn-outline,
+.editorial-pill-btn,
+.launchbar-cta-group .btn-telegram,
+.launchbar-cta-group .btn-neural,
+.launchbar-cta-group .btn-jev,
+.launchbar-cta-group .btn-gitdigest,
+.contact-btn,
+.email-action-outlook,
+.email-action-default,
+.email-copy-btn,
+.nav-dropdown-trigger,
+.showcase-tab-btn,
+.btn-scenario {
+  background: rgba(14, 12, 10, 0.72);
+  background-image: none;
+  color: #f7f5ee;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(14px);
+}
+
+.btn-secondary:hover,
+.btn-outline:hover,
+.editorial-pill-btn:hover,
+.launchbar-cta-group .btn-telegram:hover,
+.launchbar-cta-group .btn-neural:hover,
+.launchbar-cta-group .btn-jev:hover,
+.launchbar-cta-group .btn-gitdigest:hover,
+.contact-btn:hover,
+.email-action-outlook:hover,
+.email-action-default:hover,
+.email-copy-btn:hover,
+.nav-dropdown-trigger:hover,
+.nav-dropdown.active .nav-dropdown-trigger,
+.showcase-tab-btn:hover,
+.btn-scenario:hover {
+  background: rgba(251, 181, 64, 0.11);
+  border-color: #fbb540;
+  color: #ffffff;
+  box-shadow: 0 8px 26px rgba(251, 181, 64, 0.2);
+  transform: translateY(-2px);
+  filter: none;
+}
+
+.btn-ai-nav {
+  padding: 8px 18px;
+}
+
+.pill-arrow-circle {
+  border-color: rgba(255, 255, 255, 0.32);
+  color: #f7f5ee;
+}
+.editorial-pill-btn:hover .pill-arrow-circle {
+  border-color: #fbb540;
+  color: #fbb540;
+}
+
+/* Navbar Obsidian Glass */
+.navbar {
+  background: rgba(7, 6, 5, 0.84);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.nav-avatar-img,
+.ai-drawer-avatar {
+  border-color: rgba(251, 181, 64, 0.65);
+  box-shadow: 0 0 14px rgba(251, 181, 64, 0.28);
+}
+.nav-availability,
+.ai-live-badge {
+  color: #fbb540;
+}
+.ai-live-badge {
+  background: rgba(251, 181, 64, 0.12);
+  border-color: rgba(251, 181, 64, 0.34);
+}
+.avail-dot,
+.status-dot,
+.status-dot-emerald,
+.status-dot-car,
+.status-dot-telegram,
+.status-dot-jev,
+.status-dot-gitdigest {
+  background-color: #fbb540;
+  box-shadow: 0 0 8px rgba(251, 181, 64, 0.85);
+}
+.nav-dropdown-trigger {
+  border-color: rgba(251, 181, 64, 0.32);
+}
+.dropdown-count-badge {
+  background: rgba(251, 181, 64, 0.18);
+  color: #fbb540;
+  border-color: rgba(251, 181, 64, 0.45);
+}
+.nav-dropdown-menu {
+  background: rgba(12, 10, 8, 0.96);
+  border-color: rgba(251, 181, 64, 0.22);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+}
+.dropdown-item:hover {
+  background: rgba(251, 181, 64, 0.08);
+  border-color: rgba(251, 181, 64, 0.42);
+  box-shadow: 0 6px 18px rgba(251, 181, 64, 0.14);
+}
+.dropdown-env-tag {
+  background: rgba(251, 181, 64, 0.12);
+  color: #fbb540;
+  border: 1px solid rgba(251, 181, 64, 0.28);
+}
+
+/* Editorial Hero Section — Obsidian Carbon & Champagne Gold */
+.editorial-hero {
+  background:
+    radial-gradient(rgba(251, 181, 64, 0.09) 1px, transparent 1px),
+    radial-gradient(ellipse 64% 56% at 50% 42%, rgba(251, 181, 64, 0.07) 0%, #090806 54%, #050403 100%);
+  background-size: 28px 28px, 100% 100%;
+  border-bottom: 1px solid rgba(251, 181, 64, 0.12);
+}
+.editorial-hero::after {
+  background: linear-gradient(180deg, rgba(7, 6, 5, 0) 0%, rgba(7, 6, 5, 0.74) 64%, rgba(7, 6, 5, 0.98) 100%);
+}
+.editorial-top-pill {
+  background: rgba(14, 12, 10, 0.74);
+  border: 1px solid rgba(251, 181, 64, 0.24);
+  color: #d6d0c4;
+}
+.editorial-intro-copy {
+  color: #b9b3a7;
+}
+.editorial-intro-copy strong {
+  color: #f7f5ee;
+}
+.editorial-intro-copy em {
+  color: #fbb540;
+}
+.editorial-display-name {
+  background: linear-gradient(180deg, #fffdf7 14%, #f7f5ee 68%, #d4c4a1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Unified Futuristic Obsidian Cards, Badges, Metrics & Borders */
+.showcase-card,
+.car-project-card,
+.telegram-project-card,
+.jev-project-card,
+.gitdigest-project-card,
+.skill-category-card,
+.competency-card,
+.metric-card,
+.challenge-card,
+.about-card,
+.timeline-item,
+.arch-detail-panel,
+.sim-console {
+  background: linear-gradient(155deg, rgba(16, 14, 11, 0.92) 0%, rgba(10, 9, 8, 0.96) 100%);
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+.showcase-card:hover,
+.car-project-card:hover,
+.telegram-project-card:hover,
+.jev-project-card:hover,
+.gitdigest-project-card:hover,
+.skill-category-card:hover,
+.competency-card:hover,
+.metric-card:hover,
+.challenge-card:hover {
+  border-color: rgba(251, 181, 64, 0.42);
+  box-shadow: 0 24px 58px rgba(0, 0, 0, 0.65), 0 0 32px rgba(251, 181, 64, 0.12);
+}
+
+.showcase-card::before,
+.car-project-card::before,
+.telegram-project-card::before,
+.jev-project-card::before,
+.gitdigest-project-card::before,
+.skill-category-card::before {
+  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgba(251, 181, 64, 0.11), transparent 46%);
+}
+
+.car-project-glow,
+.telegram-project-glow,
+.jev-project-glow,
+.gitdigest-card-decoration {
+  background: radial-gradient(circle, rgba(251, 181, 64, 0.14) 0%, rgba(240, 101, 59, 0.06) 45%, transparent 70%);
+}
+
+/* Unified Section Eyebrows, Badges & Metric Numbers */
+.section-eyebrow,
+.section-tag,
+.project-tag,
+.car-project-badge,
+.telegram-project-badge,
+.jev-project-badge,
+.badge-gitdigest,
+.status-badge,
+.status-badge-car,
+.status-badge-telegram,
+.status-badge-jev,
+.detail-badge,
+.edu-year,
+.timeline-date {
+  background: rgba(251, 181, 64, 0.1);
+  border-color: rgba(251, 181, 64, 0.3);
+  color: #fbb540;
+}
+
+.metric-number,
+.car-metric-val,
+.telegram-metric-val,
+.jev-metric-val,
+.gitdigest-metric-val,
+.jev-spec-name,
+.comp-metric,
+.contact-svg,
+.email-address-pill svg,
+.step-agent-name {
+  color: #fbb540;
+}
+
+.car-metrics-box,
+.telegram-metrics-box,
+.jev-specs-container {
+  background: rgba(7, 6, 5, 0.68);
+  border-color: rgba(251, 181, 64, 0.18);
+}
+
+.jev-metric-item,
+.gitdigest-metric-item,
+.jev-spec-card,
+.gitdigest-feature-item,
+.pipeline-node {
+  background: rgba(14, 12, 10, 0.84);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.jev-spec-card:hover,
+.gitdigest-feature-item:hover,
+.gitdigest-metric-item:hover,
+.pipeline-node:hover,
+.pipeline-node.active {
+  border-color: rgba(251, 181, 64, 0.48);
+  background: rgba(251, 181, 64, 0.08);
+  box-shadow: 0 8px 24px rgba(251, 181, 64, 0.12);
+}
+
+.jev-spec-desc em,
+.spec-val {
+  color: #f7f5ee;
+}
+.jev-spec-desc code {
+  color: #fbb540;
+  background: rgba(251, 181, 64, 0.1);
+}
+
+/* About Photo Ring, Timeline, Skill Tags & Certs */
+.avatar-photo-ring {
+  background: linear-gradient(135deg, #fbb540, #f0653b, #fef3c7);
+  box-shadow: 0 0 28px rgba(251, 181, 64, 0.32);
+}
+.timeline-marker,
+.timeline-dot {
+  background: #fbb540;
+  box-shadow: 0 0 12px rgba(251, 181, 64, 0.7);
+}
+.cert-pill {
+  background: rgba(251, 181, 64, 0.07);
+  border-color: rgba(251, 181, 64, 0.25);
+  color: #f7f5ee;
+}
+.skill-tag:hover,
+.tech-tag:hover,
+.car-tag:hover,
+.telegram-tag:hover,
+.jev-tag:hover {
+  border-color: rgba(251, 181, 64, 0.45);
+  color: #fbb540;
+}
+
+/* Active Section Navigation Highlight */
+@keyframes aiNavPulse {
+  0% { box-shadow: 0 0 0 0 rgba(251, 181, 64, 0.65); }
+  45% { box-shadow: 0 0 0 12px rgba(240, 101, 59, 0.24); }
+  100% { box-shadow: 0 0 0 0 rgba(251, 181, 64, 0); }
+}
+
+/* Floating AI Concierge FAB & Drawer — KAIRON Gold & Obsidian */
+.ai-fab-pulse {
+  border-color: rgba(240, 101, 59, 0.65);
+}
+.ai-drawer {
+  background: linear-gradient(165deg, rgba(14, 12, 10, 0.98), rgba(7, 6, 5, 0.99));
+  border: 1px solid rgba(251, 181, 64, 0.34);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.8), 0 0 42px rgba(251, 181, 64, 0.14);
+}
+.ai-drawer-header,
+.ai-drawer-form {
+  background: rgba(11, 10, 8, 0.96);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.ai-drawer-chips {
+  background: rgba(8, 7, 6, 0.92);
+}
+.ai-bubble-user {
+  background: linear-gradient(135deg, #fbb540, #f0952b);
+  color: #0a0908;
+  font-weight: 600;
+}
+.ai-bubble-agent {
+  background: rgba(20, 17, 14, 0.92);
+  border-color: rgba(251, 181, 64, 0.14);
+  color: #e6e0d4;
+}
+.ai-inline-code {
+  background: rgba(251, 181, 64, 0.14);
+  color: #fbb540;
+}
+.ai-meta-pill {
+  background: rgba(251, 181, 64, 0.12);
+  color: #fbb540;
+  border-color: rgba(251, 181, 64, 0.28);
+}
+.ai-meta-conf {
+  background: rgba(240, 101, 59, 0.14);
+  color: #fda483;
+  border-color: rgba(240, 101, 59, 0.34);
+}
+.ai-action-chip {
+  border-radius: 999px;
+  border-color: rgba(251, 181, 64, 0.38);
+  background: rgba(251, 181, 64, 0.1);
+  color: #f7f5ee;
+}
+.ai-action-chip:hover {
+  background: #fbb540;
+  border-color: #fbb540;
+  color: #0a0908;
+}
+.ai-quick-prompt {
+  border-radius: 999px;
+  background: rgba(14, 12, 10, 0.78);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #d6d0c4;
+}
+.ai-quick-prompt:hover {
+  border-color: #fbb540;
+  background: rgba(251, 181, 64, 0.14);
+  color: #ffffff;
+}
+.ai-typing span {
+  background: #fbb540;
+}
+.ai-drawer-form input {
+  background: rgba(6, 5, 4, 0.92);
+  border-color: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  padding: 10px 16px;
+}
+.ai-drawer-form input:focus {
+  border-color: #fbb540;
+}
+.ai-send-btn {
+  border-radius: 999px;
+}
+
+/* Email Compose Modal — KAIRON Obsidian & Gold */
+.email-modal-backdrop {
+  background: rgba(5, 4, 3, 0.82);
+}
+.email-modal-card {
+  background: linear-gradient(160deg, rgba(16, 14, 11, 0.98), rgba(9, 8, 6, 0.99));
+  border-color: rgba(251, 181, 64, 0.32);
+}
+.email-copy-btn.copied {
+  border-color: #fbb540;
+  background: #fbb540;
+  color: #0a0908;
+}
+.email-form-group input:focus,
+.email-form-group textarea:focus {
+  border-color: #fbb540;
+}
+
+/* Footer */
+.footer {
+  background: #050403;
+  border-top: 1px solid rgba(251, 181, 64, 0.12);
+}
+
+/* Responsive Preservation for KAIRON Overrides */
+@media (max-width: 768px) {
+  .btn-ai-nav {
+    display: none;
+  }
+}
+@media (max-width: 420px) {
+  .ai-fab-btn {
+    width: 52px;
+    height: 52px;
+    padding: 0;
   }
 }

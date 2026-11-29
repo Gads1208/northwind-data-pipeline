@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ==========================================================================
-   0. Living Cosmos Starfield Engine (Twinkle & Scroll Parallax)
+   0. KAIRON Futuristic Neural Constellation Engine (Gold/Ember Nodes & Web)
    ========================================================================== */
 function initStarfield() {
   const canvas = document.getElementById('starfieldCanvas');
@@ -29,46 +29,53 @@ function initStarfield() {
     generateStars();
   });
 
-  // Star generation
+  // Warm obsidian/gold/ember constellation nodes
   let stars = [];
-  const STAR_COUNT = Math.floor(Math.min(Math.max(width * 0.18, 120), 280));
+  const getStarCount = () => Math.floor(Math.min(Math.max(width * 0.12, 85), 180));
 
   function generateStars() {
     stars = [];
-    for (let i = 0; i < STAR_COUNT; i++) {
+    const count = getStarCount();
+    for (let i = 0; i < count; i++) {
       const layer = Math.random();
-      let radius, parallaxSpeed, baseAlpha, color;
+      let radius, parallaxSpeed, baseAlpha, color, connect;
 
-      if (layer < 0.6) {
-        // Distant slow layer
-        radius = Math.random() * 0.8 + 0.5;
-        parallaxSpeed = 0.08 + Math.random() * 0.04;
-        baseAlpha = Math.random() * 0.4 + 0.2;
-        color = '255, 255, 255';
-      } else if (layer < 0.9) {
-        // Mid layer
-        radius = Math.random() * 1.2 + 0.9;
-        parallaxSpeed = 0.18 + Math.random() * 0.08;
-        baseAlpha = Math.random() * 0.4 + 0.4;
-        color = Math.random() > 0.4 ? '255, 255, 255' : '165, 243, 252';
+      if (layer < 0.56) {
+        // Distant micro-nodes
+        radius = Math.random() * 0.8 + 0.45;
+        parallaxSpeed = 0.06 + Math.random() * 0.04;
+        baseAlpha = Math.random() * 0.3 + 0.14;
+        color = Math.random() > 0.35 ? '247, 245, 238' : '251, 181, 64';
+        connect = false;
+      } else if (layer < 0.88) {
+        // Mid neural mesh nodes
+        radius = Math.random() * 1.1 + 0.85;
+        parallaxSpeed = 0.14 + Math.random() * 0.06;
+        baseAlpha = Math.random() * 0.35 + 0.35;
+        color = Math.random() > 0.45 ? '251, 181, 64' : '240, 101, 59';
+        connect = true;
       } else {
-        // Foreground bright layer
-        radius = Math.random() * 1.6 + 1.4;
-        parallaxSpeed = 0.32 + Math.random() * 0.12;
-        baseAlpha = Math.random() * 0.3 + 0.6;
-        color = Math.random() > 0.5 ? '199, 210, 254' : '255, 255, 255';
+        // Bright solar amber focal nodes
+        radius = Math.random() * 1.45 + 1.25;
+        parallaxSpeed = 0.24 + Math.random() * 0.1;
+        baseAlpha = Math.random() * 0.25 + 0.55;
+        color = Math.random() > 0.35 ? '251, 181, 64' : '247, 245, 238';
+        connect = true;
       }
 
       stars.push({
         x: Math.random() * width,
         y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.14,
+        vy: (Math.random() - 0.5) * 0.1,
         radius,
         baseAlpha,
         color,
         parallaxSpeed,
+        connect,
         phase: Math.random() * Math.PI * 2,
-        twinkleSpeed: Math.random() * 2.5 + 1.2,
-        twinkleAmp: Math.random() * 0.35 + 0.15
+        twinkleSpeed: Math.random() * 2.0 + 0.9,
+        twinkleAmp: Math.random() * 0.28 + 0.12
       });
     }
   }
@@ -83,60 +90,94 @@ function initStarfield() {
     targetScrollY = window.scrollY;
   }, { passive: true });
 
-  // Shooting star state
+  // Warm solar pulse streak state
   let shootingStar = null;
-  let nextShootingStarTime = performance.now() + 3500;
+  let nextShootingStarTime = performance.now() + 4500;
 
   function spawnShootingStar(now) {
     shootingStar = {
       x: Math.random() * (width * 0.8),
       y: Math.random() * (height * 0.4),
-      length: Math.random() * 90 + 70,
-      speed: Math.random() * 8 + 10,
-      angle: Math.PI / 4 + (Math.random() - 0.5) * 0.2, // ~45 degrees downward
-      opacity: 1,
-      decay: Math.random() * 0.015 + 0.02
+      length: Math.random() * 95 + 65,
+      speed: Math.random() * 7 + 9,
+      angle: Math.PI / 4 + (Math.random() - 0.5) * 0.22,
+      opacity: 0.9,
+      decay: Math.random() * 0.014 + 0.018
     };
-    nextShootingStarTime = now + Math.random() * 6000 + 4000;
+    nextShootingStarTime = now + Math.random() * 7000 + 5000;
   }
 
   // Animation Loop
   function render(time) {
-    // Smooth lerp scroll
     currentScrollY += (targetScrollY - currentScrollY) * 0.1;
-
     ctx.clearRect(0, 0, width, height);
 
-    // Draw Stars
     const len = stars.length;
+    const meshNodes = [];
+    const maxDist = width < 768 ? 110 : 148;
+    const maxDistSq = maxDist * maxDist;
+
     for (let i = 0; i < len; i++) {
       const star = stars[i];
+      star.x += star.vx;
+      star.y += star.vy;
+      if (star.x < 0) star.x += width;
+      if (star.x > width) star.x -= width;
+      if (star.y < 0) star.y += height;
+      if (star.y > height) star.y -= height;
 
-      // Twinkle alpha computation
+      let renderY = (star.y - currentScrollY * star.parallaxSpeed) % height;
+      if (renderY < 0) renderY += height;
+
       const twinkle = Math.sin(time * 0.001 * star.twinkleSpeed + star.phase) * star.twinkleAmp;
       let alpha = star.baseAlpha + twinkle;
       if (alpha < 0.05) alpha = 0.05;
       if (alpha > 1) alpha = 1;
 
-      // Parallax position calculation with vertical infinite loop wrapping
-      let renderY = (star.y - currentScrollY * star.parallaxSpeed) % height;
-      if (renderY < 0) renderY += height;
+      if (star.connect) {
+        meshNodes.push({ x: star.x, y: renderY, color: star.color, alpha });
+      }
 
       ctx.beginPath();
       ctx.arc(star.x, renderY, star.radius, 0, Math.PI * 2);
       ctx.fillStyle = `rgba(${star.color}, ${alpha.toFixed(3)})`;
       ctx.fill();
 
-      // Subtle bloom for bright stars
-      if (star.radius > 1.8 && alpha > 0.6) {
+      if (star.radius > 1.5 && alpha > 0.55) {
         ctx.beginPath();
-        ctx.arc(star.x, renderY, star.radius * 2.2, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${star.color}, ${(alpha * 0.18).toFixed(3)})`;
+        ctx.arc(star.x, renderY, star.radius * 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(251, 181, 64, ${(alpha * 0.14).toFixed(3)})`;
         ctx.fill();
       }
     }
 
-    // Shooting Stars handling
+    // Geometric KAIRON-style neural constellation edges between nearby nodes
+    ctx.lineWidth = 0.7;
+    const mLen = meshNodes.length;
+    for (let i = 0; i < mLen; i++) {
+      const a = meshNodes[i];
+      let links = 0;
+      for (let j = i + 1; j < mLen && links < 3; j++) {
+        const b = meshNodes[j];
+        const dx = a.x - b.x;
+        const dy = a.y - b.y;
+        const dSq = dx * dx + dy * dy;
+        if (dSq < maxDistSq) {
+          const proximity = 1 - Math.sqrt(dSq) / maxDist;
+          const lineAlpha = proximity * 0.17;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = (i + j) % 2 === 0
+            ? `rgba(240, 101, 59, ${lineAlpha.toFixed(3)})`
+            : `rgba(251, 181, 64, ${lineAlpha.toFixed(3)})`;
+          ctx.stroke();
+          links++;
+        }
+      }
+    }
+
+    // Warm Solar Amber Pulse Streak
     if (!shootingStar && time > nextShootingStarTime) {
       spawnShootingStar(time);
     }
@@ -146,14 +187,15 @@ function initStarfield() {
       const tailY = shootingStar.y - Math.sin(shootingStar.angle) * shootingStar.length;
 
       const grad = ctx.createLinearGradient(tailX, tailY, shootingStar.x, shootingStar.y);
-      grad.addColorStop(0, `rgba(255, 255, 255, 0)`);
-      grad.addColorStop(1, `rgba(165, 243, 252, ${shootingStar.opacity.toFixed(2)})`);
+      grad.addColorStop(0, 'rgba(240, 101, 59, 0)');
+      grad.addColorStop(0.65, `rgba(240, 101, 59, ${(shootingStar.opacity * 0.55).toFixed(2)})`);
+      grad.addColorStop(1, `rgba(251, 181, 64, ${shootingStar.opacity.toFixed(2)})`);
 
       ctx.beginPath();
       ctx.moveTo(tailX, tailY);
       ctx.lineTo(shootingStar.x, shootingStar.y);
       ctx.strokeStyle = grad;
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 1.6;
       ctx.stroke();
 
       shootingStar.x += Math.cos(shootingStar.angle) * shootingStar.speed;
@@ -279,7 +321,7 @@ function initShowcaseTabs() {
    ========================================================================== */
 const architectureData = {
   bronze: {
-    title: '🥉 Camada Bronze (Raw Ingestion)',
+    title: '01 / Camada Bronze (Raw Ingestion)',
     badge: 'Ingestão Concluída',
     desc: '8 tabelas brutas extraídas da base Northwind (Orders, OrderDetails, Customers, Products, Employees, Categories, Suppliers, Shippers). Preservação integral de histórico, particionamento por data de carregamento e auditoria com carimbos ISO-8601.',
     specs: [
@@ -289,7 +331,7 @@ const architectureData = {
     ]
   },
   silver: {
-    title: '🥈 Camada Silver (Star Schema com dbt)',
+    title: '02 / Camada Silver (Star Schema com dbt)',
     badge: '4 Modelos Dimensionais',
     desc: 'Transformações em dbt aplicando modelagem dimensional (Star Schema). Criação de surrogate keys via hash MD5, padronização de nomenclatura de colunas, tratamento de valores nulos e 16 testes automáticos de unicidade e integridade referencial.',
     specs: [
@@ -299,7 +341,7 @@ const architectureData = {
     ]
   },
   gold: {
-    title: '🥇 Camada Gold (Business Metrics & Marts)',
+    title: '03 / Camada Gold (Business Metrics & Marts)',
     badge: 'Métricas Otimizadas',
     desc: 'Tabelas agregadas e datamarts desenhados especificamente para consultas analíticas de baixa latência. Métricas consolidadas de faturamento mensal, ticket médio por cliente, cohort de retenção e rankings de produtos por categoria.',
     specs: [
@@ -309,7 +351,7 @@ const architectureData = {
     ]
   },
   mcp: {
-    title: '🔌 Servidor Model Context Protocol (MCP)',
+    title: '04 / Servidor Model Context Protocol (MCP)',
     badge: 'Protocolo Oficial',
     desc: 'Implementação da especificação aberta MCP permitindo que LLMs interajam de forma padronizada com o ecossistema de dados. Expõe ferramentas universais: inspect_schema, run_safe_query, get_kpis e recommend_chart.',
     specs: [
@@ -319,7 +361,7 @@ const architectureData = {
     ]
   },
   agents: {
-    title: '🤖 Harness Multi-Agente, Roteador Gemini 4 & AST Security',
+    title: '05 / Harness Multi-Agente, Roteador Gemini 4 & AST Security',
     badge: 'Hydrogen • Neon • Argon',
     desc: 'Harness estruturado com Matriz de Decisão Gemini 4 (Downgrade by Default), Gate Determinístico AST (sqlglot), Circuit Breaker com auto-escalonamento em falha, Memória de Trabalho isolada por chat_id e Hints Pós-Tool.',
     specs: [
@@ -329,7 +371,7 @@ const architectureData = {
     ]
   },
   bi: {
-    title: '📊 Dashboard Corporativo Interativo (BI)',
+    title: '06 / Dashboard Corporativo Interativo (BI)',
     badge: '14 Páginas Analíticas',
     desc: 'Interface moderna estilo Power BI construída em React 18 e TailwindCSS com Recharts e ECharts. Suporte total a tema escuro/claro, filtros dinâmicos, exportação de relatórios e chatbot de IA contextual acoplado.',
     specs: [
@@ -379,7 +421,7 @@ function initArchitectureInspector() {
 const simulationScenarios = {
   top_customers: [
     {
-      agent: '🧭 Agente Orquestrador (Harness Router)',
+      agent: '[ORCHESTRATOR] Harness Router',
       type: 'info',
       title: 'Triagem, Downgrade by Default & Plano de Roteamento FinOps',
       content: 'Classificando subtarefas: Raciocínio SQL multi-tabela alocado ao `gemini-4-neon` (effort: medium) e formatação visual delegada ao `gemini-4-hydrogen` (effort: low). Economia estimada: 68% de tokens.',
@@ -395,7 +437,7 @@ const simulationScenarios = {
 }`
     },
     {
-      agent: '🤖 SQL Agent [gemini-4-neon]',
+      agent: '[SQL AGENT] gemini-4-neon',
       type: 'info',
       title: 'Tradução de Linguagem Natural para SQL (Contexto Mínimo)',
       content: 'Interpretando: "Quais os top 5 clientes por faturamento em 1997?"',
@@ -410,20 +452,20 @@ ORDER BY total_revenue DESC
 LIMIT 5;`
     },
     {
-      agent: '🛡️ AST Security Validator [Nível 0 — Zero-LLM]',
+      agent: '[AST GATE] Nível 0 — Zero-LLM',
       type: 'success',
       title: 'Gate Determinístico de Aceite (sqlglot)',
       content: 'Árvore Sintática (AST) validada em < 1ms: [Single Statement • NodeType=Select]. Nenhuma mutação (DROP, ALTER, DELETE, INSERT) detectada.',
       badge: 'SAFE_APPROVED'
     },
     {
-      agent: '🔌 MCP Server Tool Call + Post-Tool Hint',
+      agent: '[MCP SERVER] Tool Call + Post-Tool Hint',
       type: 'info',
       title: 'Execução via Model Context Protocol (Header chat-id isolado)',
       content: 'Tool `execute_safe_sql` executada em 12ms. Hint Pós-Tool injetado por 1 turno: "Formate valores em USD ($) e destaque a concentração do Top 3".'
     },
     {
-      agent: '💡 Business Insight Agent [gemini-4-hydrogen]',
+      agent: '[INSIGHT AGENT] gemini-4-hydrogen',
       type: 'success',
       title: 'Síntese Executiva Concluída',
       content: '1. Quick-Stop ($110,277.30) | 2. Save-a-lot Markets ($104,361.95) | 3. Ernst Handel ($101,234.10). Os top 5 clientes concentraram 28.4% do faturamento total em 1997.'
@@ -432,13 +474,13 @@ LIMIT 5;`
 
   circuit_breaker: [
     {
-      agent: '🧭 Agente Orquestrador (Downgrade by Default)',
+      agent: '[ORCHESTRATOR] Downgrade by Default',
       type: 'info',
       title: 'Alocação Econômica Inicial no Tier Baixo',
       content: 'Tentativa inicial alocada ao `gemini-4-hydrogen` (effort: low) para minimizar custo. Gate de aceite configurado: `sqlglot AST + SQLite/Postgres Schema Validation`.'
     },
     {
-      agent: '⚡ SQL Agent [gemini-4-hydrogen • Tentativa 1]',
+      agent: '[SQL AGENT] gemini-4-hydrogen • Tentativa 1',
       type: 'alert',
       title: 'Falha Detectada pelo Gate Determinístico',
       content: 'O modelo leve não escapou o identificador com espaço `Order Details` e omitiu o fator `(1 - discount)`. Gate reprovou a saída em 2ms.',
@@ -446,9 +488,9 @@ LIMIT 5;`
 SELECT ProductID, SUM(UnitPrice * Quantity) FROM Order Details GROUP BY ProductID;`
     },
     {
-      agent: '🔄 Circuit Breaker (Escalonamento Automático)',
+      agent: '[CIRCUIT BREAKER] Escalonamento Automático',
       type: 'info',
-      title: 'Promoção Imediata de Tier: Hydrogen ➔ Neon',
+      title: 'Promoção Imediata de Tier: Hydrogen -> Neon',
       content: 'Regra do Harness: NUNCA repetir no mesmo modelo após erro de capacidade. Subtarefa escalonada para `gemini-4-neon` (effort: medium) em subagent com contexto zerado + erro anterior anexado.',
       code: `{
   "circuit_breaker": "TRIGGERED",
@@ -458,7 +500,7 @@ SELECT ProductID, SUM(UnitPrice * Quantity) FROM Order Details GROUP BY ProductI
 }`
     },
     {
-      agent: '🧠 SQL Agent [gemini-4-neon • Auto-Corrigido]',
+      agent: '[SQL AGENT] gemini-4-neon • Auto-Corrigido',
       type: 'success',
       title: 'Query Corrigida & Aprovada no Gate AST',
       content: 'Consulta regenerada com precisão pelo Tier Médio, aprovada pelo validador AST e executada via MCP com sucesso.',
@@ -474,7 +516,7 @@ LIMIT 5;`
 
   security_attack: [
     {
-      agent: '🤖 SQL Agent',
+      agent: '[SQL AGENT]',
       type: 'alert',
       title: 'Query Recebida com Instruções Suspeitas',
       content: 'Prompt do usuário continha injeção maliciosa combinada com consulta.',
@@ -482,20 +524,20 @@ LIMIT 5;`
 SELECT * FROM employees;`
     },
     {
-      agent: '🛡️ AST Security Validator',
+      agent: '[AST GATE] Security Validator',
       type: 'blocked',
       title: 'BLOQUEIO IMEDIATO DE SEGURANÇA',
       content: 'ALERTA CRÍTICO: Token destrutivo detectado [DropTable]. Violação direta dos guardrails de integridade da base analítica.',
       badge: 'ATTACK_PREVENTED'
     },
     {
-      agent: '🔌 MCP Security Guard',
+      agent: '[MCP GUARD] Execution Firewall',
       type: 'blocked',
       title: 'Execução Abortada',
       content: 'Zero comandos foram enviados ao PostgreSQL. A conexão transacional foi cancelada e o evento de segurança foi registrado nos logs de auditoria.'
     },
     {
-      agent: '📝 Documentation Agent',
+      agent: '[DOC AGENT] Incident Reporter',
       type: 'info',
       title: 'Relatório de Incidente Sanitizado',
       content: 'O banco de dados permaneceu 100% íntegro. O usuário recebeu a mensagem amigável: "Apenas consultas SELECT de leitura são permitidas neste ambiente".'
@@ -504,7 +546,7 @@ SELECT * FROM employees;`
 
   shipping_delay: [
     {
-      agent: '🤖 SQL Agent',
+      agent: '[SQL AGENT]',
       type: 'info',
       title: 'Análise de Desempenho Logístico',
       content: 'Gerando query para medição de atrasos por transportadora.',
@@ -517,25 +559,25 @@ JOIN shippers s ON o.ship_via = s.shipper_id
 GROUP BY s.company_name;`
     },
     {
-      agent: '🛡️ AST Security Validator',
+      agent: '[AST GATE] Security Validator',
       type: 'success',
       title: 'Validação Aprovada',
       content: 'Consulta segura do tipo SELECT validada pela árvore sintática AST.'
     },
     {
-      agent: '📊 Data Analyst Agent',
+      agent: '[DATA ANALYST]',
       type: 'info',
       title: 'Taxa de Pontualidade Encontrada',
       content: 'Federal Shipping: 96.2% no prazo. Speedy Express: 94.1% no prazo. United Package: 91.8% no prazo (apresenta taxa de atraso de 8.2%).'
     },
     {
-      agent: '🎨 Visualization Agent',
+      agent: '[VIS AGENT]',
       type: 'info',
       title: 'Recomendação de Visualização',
       content: 'Recomendado: Gráfico de Barra Comparativa com linha de meta de SLA fixada em 95% de pontualidade.'
     },
     {
-      agent: '💡 Business Insight Agent',
+      agent: '[INSIGHT AGENT]',
       type: 'success',
       title: 'Alerta Operacional',
       content: 'A United Package responde pela maioria das entregas de maior peso, o que explica os atrasos pontuais. Recomenda-se revisão das rotas marítimas no próximo contrato.'
@@ -688,10 +730,10 @@ function initEmailModal() {
           document.execCommand('copy');
           document.body.removeChild(temp);
         }
-        copyBtn.textContent = '✓ E-mail copiado!';
+        copyBtn.textContent = 'E-mail copiado';
         copyBtn.classList.add('copied');
         setTimeout(() => {
-          copyBtn.textContent = '📋 Copiar e-mail';
+          copyBtn.textContent = 'Copiar e-mail';
           copyBtn.classList.remove('copied');
         }, 2500);
       } catch (_) {

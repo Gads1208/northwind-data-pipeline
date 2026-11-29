@@ -695,7 +695,7 @@
       transform: translateY(0);
       opacity: 1;
     }
-  </style>
+ </style>
 </head>
 <body>
   <canvas id="starfieldCanvas"></canvas>
@@ -709,13 +709,13 @@
       <a href="index.html" class="nav-logo">
         <span class="logo-symbol">&lt;/&gt;</span>
         <span class="logo-text">GUILHERME<span class="text-accent">.</span><span class="text-sub">ANALYTICS</span></span>
-      </a>
+     </a>
 
       <div class="nav-actions">
-        <a href="index.html" class="btn btn-outline btn-sm">⬅️ Voltar ao Portfólio</a>
-      </div>
-    </div>
-  </header>
+        <a href="index.html" class="btn btn-outline btn-sm">←Voltar ao Portfólio</a>
+     </div>
+   </div>
+ </header>
 
   <main class="analytics-main">
     <div class="container">
@@ -726,18 +726,18 @@
           <div class="dash-live-pill" id="storageStatusBadge">
             <span class="pulse-dot"></span>
             <span id="storageStatusText">TELEMETRIA ATIVA • SINCRONIZANDO...</span>
-          </div>
+         </div>
           <h1 class="dash-main-title">Dashboard de Acessos &amp; Engajamento do Portfólio</h1>
           <p class="dash-subtitle">
             Monitoramento completo de visitas, páginas/seções lidas, cliques nos projetos em produção e origens de recrutadores.
-          </p>
-        </div>
+         </p>
+       </div>
 
         <div class="dash-controls-bar">
           <label class="demo-toggle-label" title="Marque para incluir a massa histórica de demonstração ou desmarque para ver apenas acessos reais capturados">
             <input type="checkbox" id="includeDemoToggle" checked>
             <span>Incluir Dados Demo</span>
-          </label>
+         </label>
 
           <div class="period-selector" id="periodSelector">
             <button class="period-btn" data-days="1">Hoje</button>
@@ -745,95 +745,95 @@
             <button class="period-btn active" data-days="14">14 Dias</button>
             <button class="period-btn" data-days="30">30 Dias</button>
             <button class="period-btn" data-days="365">Tudo</button>
-          </div>
+         </div>
 
           <button class="dash-action-btn btn-sim" id="simulateVisitBtn" title="Simular um novo visitante acessando páginas e clicando em projetos agora">
-            <span>⚡ Simular Acesso</span>
-          </button>
+            <span>Simular Acesso</span>
+         </button>
 
           <button class="dash-action-btn" id="exportCsvBtn" title="Baixar todos os eventos em CSV">
-            <span>📥 Exportar CSV</span>
-          </button>
+            <span>Exportar CSV</span>
+         </button>
 
           <button class="dash-action-btn btn-danger" id="resetDataBtn" title="Limpar dados de demonstração e deixar apenas acessos reais">
-            <span>🗑️ Limpar Demo</span>
-          </button>
-        </div>
-      </div>
+            <span>Limpar Demo</span>
+         </button>
+       </div>
+     </div>
 
       <!-- 6 Main KPIs -->
       <div class="kpi-grid-6">
-        <div class="kpi-card" style="--kpi-color: linear-gradient(90deg, #6366f1, #8b5cf6);">
+        <div class="kpi-card" style="--kpi-color: linear-gradient(90deg, #fbb540, #f0653b);">
           <div class="kpi-top">
             <span class="kpi-label">Total de Acessos</span>
-            <span class="kpi-icon">👁️</span>
-          </div>
+            <span class="kpi-icon"><svg class="ui-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+         </div>
           <div class="kpi-value" id="kpiTotalVisits">0</div>
           <div class="kpi-foot">
             <span class="kpi-trend-up" id="kpiSessionsSub">0 sessões</span>
             <span>no período</span>
-          </div>
-        </div>
+         </div>
+       </div>
 
-        <div class="kpi-card" style="--kpi-color: linear-gradient(90deg, #06b6d4, #3b82f6);">
+        <div class="kpi-card" style="--kpi-color: linear-gradient(90deg, #f0653b, #fbb540);">
           <div class="kpi-top">
             <span class="kpi-label">Visitantes Únicos</span>
-            <span class="kpi-icon">👤</span>
-          </div>
+            <span class="kpi-icon"><svg class="ui-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+         </div>
           <div class="kpi-value" id="kpiUniqueVisitors">0</div>
           <div class="kpi-foot">
             <span class="kpi-trend-up" id="kpiRecurrenceSub">1.0x</span>
             <span>visitas / pessoa</span>
-          </div>
-        </div>
+         </div>
+       </div>
 
-        <div class="kpi-card" style="--kpi-color: linear-gradient(90deg, #10b981, #06b6d4);">
+        <div class="kpi-card" style="--kpi-color: linear-gradient(90deg, #fbb540, #fde68a);">
           <div class="kpi-top">
             <span class="kpi-label">Páginas / Seções Vistas</span>
-            <span class="kpi-icon">📄</span>
-          </div>
+            <span class="kpi-icon"><svg class="ui-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+         </div>
           <div class="kpi-value" id="kpiSectionViews">0</div>
           <div class="kpi-foot">
             <span class="kpi-trend-up" id="kpiSectionsPerVisit">0.0</span>
             <span>seções por acesso</span>
-          </div>
-        </div>
+         </div>
+       </div>
 
-        <div class="kpi-card" style="--kpi-color: linear-gradient(90deg, #f59e0b, #10b981);">
+        <div class="kpi-card" style="--kpi-color: linear-gradient(90deg, #f0653b, #fb923c);">
           <div class="kpi-top">
             <span class="kpi-label">Cliques em Projetos</span>
-            <span class="kpi-icon">🚀</span>
-          </div>
+            <span class="kpi-icon"><svg class="ui-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+         </div>
           <div class="kpi-value" id="kpiProjectClicks">0</div>
           <div class="kpi-foot">
             <span class="kpi-trend-up" id="kpiProjectCtr">0%</span>
             <span>taxa de clique (CTR)</span>
-          </div>
-        </div>
+         </div>
+       </div>
 
-        <div class="kpi-card" style="--kpi-color: linear-gradient(90deg, #8b5cf6, #ec4899);">
+        <div class="kpi-card" style="--kpi-color: linear-gradient(90deg, #fbb540, #f0653b);">
           <div class="kpi-top">
             <span class="kpi-label">Tempo Médio</span>
-            <span class="kpi-icon">⏱️</span>
-          </div>
+            <span class="kpi-icon"><svg class="ui-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+         </div>
           <div class="kpi-value" id="kpiAvgDuration">0m 00s</div>
           <div class="kpi-foot">
             <span>engajamento na página</span>
-          </div>
-        </div>
+         </div>
+       </div>
 
-        <div class="kpi-card" style="--kpi-color: linear-gradient(90deg, #ec4899, #f43f5e);">
+        <div class="kpi-card" style="--kpi-color: linear-gradient(90deg, #f0653b, #ef4444);">
           <div class="kpi-top">
             <span class="kpi-label">Cliques em Contato</span>
-            <span class="kpi-icon">🤝</span>
-          </div>
+            <span class="kpi-icon"><svg class="ui-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+         </div>
           <div class="kpi-value" id="kpiContactClicks">0</div>
           <div class="kpi-foot">
             <span class="kpi-trend-up" id="kpiContactConv">0%</span>
             <span>conversão recrutador</span>
-          </div>
-        </div>
-      </div>
+         </div>
+       </div>
+     </div>
 
       <!-- Row 1: Daily Visits Chart + Top Accessed Pages/Sections -->
       <div class="dash-grid-2">
@@ -841,38 +841,38 @@
         <div class="panel-card">
           <div class="panel-header">
             <div>
-              <h2 class="panel-title">📈 Evolução Diária de Acessos ao Portfólio</h2>
+              <h2 class="panel-title">Evolução Diária de Acessos ao Portfólio</h2>
               <p class="panel-desc">Volume diário de acessos totais (Pageviews) e visitantes únicos no período selecionado.</p>
-            </div>
+           </div>
             <span class="panel-badge" id="chartTotalBadge">Últimos 14 dias</span>
-          </div>
+         </div>
 
           <div class="chart-legend">
             <span><span class="legend-dot" style="background: #6366f1;"></span>Acessos (Pageviews)</span>
             <span><span class="legend-dot" style="background: #06b6d4;"></span>Visitantes Únicos</span>
             <span><span class="legend-dot" style="background: #10b981;"></span>Cliques em Projetos</span>
-          </div>
+         </div>
 
           <div class="chart-box" id="dailyChartContainer">
             <!-- Injected via analytics.js -->
-          </div>
-        </div>
+         </div>
+       </div>
 
         <!-- Top Pages & Sections Visited -->
         <div class="panel-card">
           <div class="panel-header">
             <div>
-              <h2 class="panel-title">🗺️ Quais Páginas / Seções Acessaram</h2>
+              <h2 class="panel-title">Quais Páginas / Seções Acessaram</h2>
               <p class="panel-desc">Ranking de seções e abas que os visitantes visualizaram ao navegar pelo portfólio.</p>
-            </div>
+           </div>
             <span class="panel-badge">Retenção por Seção</span>
-          </div>
+         </div>
 
           <div class="ranking-list" id="sectionsRankingList">
             <!-- Injected via analytics.js -->
-          </div>
-        </div>
-      </div>
+         </div>
+       </div>
+     </div>
 
       <!-- Row 2: Most Clicked Projects + Traffic Sources & UTM Builder -->
       <div class="dash-grid-equal">
@@ -880,95 +880,95 @@
         <div class="panel-card">
           <div class="panel-header">
             <div>
-              <h2 class="panel-title">🚀 Projetos Mais Acessados (Cliques para Deploy / Código)</h2>
+              <h2 class="panel-title">Projetos Mais Acessados (Cliques para Deploy / Código)</h2>
               <p class="panel-desc">Quais projetos em produção (Render, Telegram, GitHub) receberam mais cliques.</p>
-            </div>
+           </div>
             <span class="panel-badge">Interesse Técnico</span>
-          </div>
+         </div>
 
           <div class="ranking-list" id="projectsRankingList">
             <!-- Injected via analytics.js -->
-          </div>
-        </div>
+         </div>
+       </div>
 
         <!-- Traffic Sources & UTM Link Generator -->
         <div class="panel-card">
           <div class="panel-header">
             <div>
-              <h2 class="panel-title">🌐 Origem dos Acessos (De onde vieram)</h2>
+              <h2 class="panel-title">Origem dos Acessos (De onde vieram)</h2>
               <p class="panel-desc">Canais de aquisição identificados via Referrer ou parâmetros <code>?utm_source=</code>.</p>
-            </div>
+           </div>
             <span class="panel-badge">Canais &amp; UTMs</span>
-          </div>
+         </div>
 
           <div class="ranking-list" id="sourcesRankingList">
             <!-- Injected via analytics.js -->
-          </div>
+         </div>
 
           <!-- Built-in UTM Generator for Recruiters -->
           <div class="utm-builder-box">
-            <div class="utm-title">🔗 Gerador de Links Rastreáveis para Recrutadores (Clique para Copiar)</div>
+            <div class="utm-title">Gerador de Links Rastreáveis para Recrutadores (Clique para Copiar)</div>
             <p class="utm-desc">
               Use estes links no seu LinkedIn, Currículo em PDF e GitHub para saber exatamente de onde veio cada acesso:
-            </p>
+           </p>
             <div class="utm-pills-row">
-              <button class="utm-copy-btn" data-utm="linkedin">📋 ?utm_source=linkedin</button>
-              <button class="utm-copy-btn" data-utm="curriculo">📋 ?utm_source=curriculo</button>
-              <button class="utm-copy-btn" data-utm="github">📋 ?utm_source=github</button>
-              <button class="utm-copy-btn" data-utm="whatsapp">📋 ?utm_source=whatsapp</button>
-              <button class="utm-copy-btn" data-utm="recrutador">📋 ?utm_source=recrutador</button>
-            </div>
-          </div>
-        </div>
-      </div>
+              <button class="utm-copy-btn" data-utm="linkedin">?utm_source=linkedin</button>
+              <button class="utm-copy-btn" data-utm="curriculo">?utm_source=curriculo</button>
+              <button class="utm-copy-btn" data-utm="github">?utm_source=github</button>
+              <button class="utm-copy-btn" data-utm="whatsapp">?utm_source=whatsapp</button>
+              <button class="utm-copy-btn" data-utm="recrutador">?utm_source=recrutador</button>
+           </div>
+         </div>
+       </div>
+     </div>
 
       <!-- Row 3: Contact Clicks + Device / OS / Browser Breakdown -->
       <div class="dash-grid-equal">
         <div class="panel-card">
           <div class="panel-header">
             <div>
-              <h2 class="panel-title">📬 Canais de Contato Acionados</h2>
+              <h2 class="panel-title">Canais de Contato Acionados</h2>
               <p class="panel-desc">Cliques diretos nos botões de LinkedIn, GitHub, WhatsApp e E-mail.</p>
-            </div>
+           </div>
             <span class="panel-badge">Conversão</span>
-          </div>
+         </div>
 
           <div class="ranking-list" id="contactsRankingList">
             <!-- Injected via analytics.js -->
-          </div>
-        </div>
+         </div>
+       </div>
 
         <div class="panel-card">
           <div class="panel-header">
             <div>
-              <h2 class="panel-title">💻 Dispositivos, Sistemas &amp; Navegadores</h2>
+              <h2 class="panel-title">Dispositivos, Sistemas &amp; Navegadores</h2>
               <p class="panel-desc">Ambiente tecnológico utilizado pelos visitantes do portfólio.</p>
-            </div>
+           </div>
             <span class="panel-badge">User-Agent</span>
-          </div>
+         </div>
 
           <div class="tech-mini-grid" id="techBreakdownGrid">
             <!-- Injected via analytics.js -->
-          </div>
-        </div>
-      </div>
+         </div>
+       </div>
+     </div>
 
       <!-- Row 4: Real-Time Access & Page Navigation Log -->
       <div class="panel-card">
         <div class="panel-header">
           <div>
-            <h2 class="panel-title">⚡ Histórico Detalhado de Acessos em Tempo Real</h2>
+            <h2 class="panel-title">Histórico Detalhado de Acessos em Tempo Real</h2>
             <p class="panel-desc">Cada linha representa uma página aberta, seção lida ou projeto clicado no portfólio.</p>
-          </div>
+         </div>
 
           <div class="table-filter-bar" id="eventTypeFilterBar">
             <button class="filter-chip active" data-type="all">Todos</button>
-            <button class="filter-chip" data-type="pageview">👁️ Acessos Iniciais</button>
-            <button class="filter-chip" data-type="section_view">📄 Páginas / Seções</button>
-            <button class="filter-chip" data-type="project_click">🚀 Cliques em Projetos</button>
-            <button class="filter-chip" data-type="contact_click">🤝 Cliques em Contato</button>
-          </div>
-        </div>
+            <button class="filter-chip" data-type="pageview">Acessos Iniciais</button>
+            <button class="filter-chip" data-type="section_view">Páginas / Seções</button>
+            <button class="filter-chip" data-type="project_click">Cliques em Projetos</button>
+            <button class="filter-chip" data-type="contact_click">Cliques em Contato</button>
+         </div>
+       </div>
 
         <div class="events-table-wrap">
           <table class="events-table">
@@ -981,17 +981,17 @@
                 <th>Rota / Alvo</th>
                 <th>Origem (Source)</th>
                 <th>Ambiente</th>
-              </tr>
-            </thead>
+             </tr>
+           </thead>
             <tbody id="eventsTableBody">
               <!-- Injected via analytics.js -->
-            </tbody>
-          </table>
-        </div>
-      </div>
+           </tbody>
+         </table>
+       </div>
+     </div>
 
-    </div>
-  </main>
+   </div>
+ </main>
 
   <div class="toast-notification" id="toastNotification">Link copiado!</div>
 

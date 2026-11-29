@@ -387,7 +387,7 @@
           <rect x="${centerX - barW - 1}" y="${viewsY}" width="${barW}" height="${Math.max(2, viewsH)}" rx="4" fill="url(#barGradIndigo)" />
           <rect x="${centerX + 1}" y="${clicksY}" width="${barW}" height="${Math.max(2, clicksH)}" rx="4" fill="url(#barGradEmerald)" />
           <text x="${centerX}" y="${svgHeight - 10}" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="JetBrains Mono">${b.label}</text>
-        </g>
+       </g>
       `;
     });
 
@@ -406,17 +406,17 @@
           <linearGradient id="barGradIndigo" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="#6366f1" stop-opacity="0.95"/>
             <stop offset="100%" stop-color="#6366f1" stop-opacity="0.3"/>
-          </linearGradient>
+         </linearGradient>
           <linearGradient id="barGradEmerald" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="#10b981" stop-opacity="0.9"/>
             <stop offset="100%" stop-color="#10b981" stop-opacity="0.25"/>
-          </linearGradient>
-        </defs>
+         </linearGradient>
+       </defs>
         ${gridLines}
         ${barsSvg}
         ${polylineSvg}
         ${dotsSvg}
-      </svg>
+     </svg>
     `;
   }
 
@@ -456,16 +456,16 @@
             <div class="ranking-name">
               <span>${item.title}</span>
               <span class="ranking-path">${item.path}</span>
-            </div>
+           </div>
             <div class="ranking-metrics">
               <span class="ranking-count">${item.views} acessos</span>
               <span class="ranking-pct" title="Percentual dos visitantes únicos que acessaram esta seção">${reachPct}% alcance</span>
-            </div>
-          </div>
+           </div>
+         </div>
           <div class="ranking-bar-track">
             <div class="ranking-bar-fill" style="width: ${widthPct}%;"></div>
-          </div>
-        </div>
+         </div>
+       </div>
       `;
     }).join('');
   }
@@ -502,18 +502,18 @@
         <div class="ranking-item">
           <div class="ranking-row-top">
             <div class="ranking-name">
-              <span>🚀 ${item.name}</span>
+              <span>${item.name}</span>
               <span class="ranking-path">${item.path}</span>
-            </div>
+           </div>
             <div class="ranking-metrics">
               <span class="ranking-count">${item.clicks} cliques</span>
               <span class="ranking-pct">${ctrPct}% das visitas</span>
-            </div>
-          </div>
+           </div>
+         </div>
           <div class="ranking-bar-track">
             <div class="ranking-bar-fill fill-emerald" style="width: ${widthPct}%;"></div>
-          </div>
-        </div>
+         </div>
+       </div>
       `;
     }).join('');
   }
@@ -540,33 +540,33 @@
 
     const maxCount = Math.max(1, sorted[0].count);
     const sourceIcons = {
-      'LinkedIn': '💼',
-      'Currículo (PDF)': '📄',
-      'GitHub': '🐙',
-      'Acesso Direto': '🔗',
-      'WhatsApp': '💬',
-      'Google Search': '🔍'
+      'LinkedIn': '',
+      'Currículo (PDF)': '',
+      'GitHub': '',
+      'Acesso Direto': '',
+      'WhatsApp': '',
+      'Google Search': ''
     };
 
     listElem.innerHTML = sorted.map((item) => {
       const widthPct = Math.round((item.count / maxCount) * 100);
       const sharePct = Math.round((item.count / total) * 100);
-      const icon = sourceIcons[item.name] || '🌐';
+      const icon = sourceIcons[item.name] || '';
       return `
         <div class="ranking-item">
           <div class="ranking-row-top">
             <div class="ranking-name">
               <span>${icon} ${item.name}</span>
-            </div>
+           </div>
             <div class="ranking-metrics">
               <span class="ranking-count">${item.count} acessos</span>
               <span class="ranking-pct">${sharePct}%</span>
-            </div>
-          </div>
+           </div>
+         </div>
           <div class="ranking-bar-track">
             <div class="ranking-bar-fill fill-violet" style="width: ${widthPct}%;"></div>
-          </div>
-        </div>
+         </div>
+       </div>
       `;
     }).join('');
   }
@@ -594,13 +594,13 @@
           return `
             <div class="ranking-item">
               <div class="ranking-row-top">
-                <div class="ranking-name"><span>🤝 ${item.name}</span></div>
+                <div class="ranking-name"><span>${item.name}</span></div>
                 <div class="ranking-metrics"><span class="ranking-count">${item.count} cliques</span></div>
-              </div>
+             </div>
               <div class="ranking-bar-track">
                 <div class="ranking-bar-fill fill-amber" style="width: ${w}%;"></div>
-              </div>
-            </div>
+             </div>
+           </div>
           `;
         }).join('');
       }
@@ -628,22 +628,22 @@
         <div class="tech-stat-row">
           <span>${r.k}</span>
           <strong style="font-family: var(--font-mono); color: #38bdf8;">${r.pct}</strong>
-        </div>
+       </div>
       `).join('');
 
       techElem.innerHTML = `
         <div class="tech-subcard">
-          <div class="tech-subtitle">📱 Dispositivos</div>
+          <div class="tech-subtitle">Dispositivos</div>
           ${renderRows(devices)}
-        </div>
+       </div>
         <div class="tech-subcard">
-          <div class="tech-subtitle">💻 Sistema (OS)</div>
+          <div class="tech-subtitle">Sistema (OS)</div>
           ${renderRows(systems)}
-        </div>
+       </div>
         <div class="tech-subcard">
-          <div class="tech-subtitle">🌐 Navegador</div>
+          <div class="tech-subtitle">Navegador</div>
           ${renderRows(browsers)}
-        </div>
+       </div>
       `;
     }
   }
@@ -661,19 +661,19 @@
       tbody.innerHTML = `
         <tr>
           <td colspan="7" style="text-align: center; color: #94a3b8; padding: 28px;">
-            Nenhum evento encontrado para este filtro. Abra o portfólio ou clique em "⚡ Simular Acesso".
-          </td>
-        </tr>
+            Nenhum evento encontrado para este filtro. Abra o portfólio ou clique em "Simular Acesso".
+         </td>
+       </tr>
       `;
       return;
     }
 
     const badgeMeta = {
-      pageview: { cls: 'evt-pageview', label: '👁️ Acesso Inicial' },
-      section_view: { cls: 'evt-section', label: '📄 Seção Lida' },
-      project_click: { cls: 'evt-project', label: '🚀 Clique Projeto' },
-      contact_click: { cls: 'evt-contact', label: '🤝 Clique Contato' },
-      interaction: { cls: 'evt-interaction', label: '⚡ Interação IA' }
+      pageview: { cls: 'evt-pageview', label: 'Acesso Inicial' },
+      section_view: { cls: 'evt-section', label: 'Seção Lida' },
+      project_click: { cls: 'evt-project', label: 'Clique Projeto' },
+      contact_click: { cls: 'evt-contact', label: 'Clique Contato' },
+      interaction: { cls: 'evt-interaction', label: 'Interação IA' }
     };
 
     tbody.innerHTML = visibleEvents.map((ev) => {
@@ -697,7 +697,7 @@
           <td style="font-family: var(--font-mono); font-size: 0.76rem; color: #64748b;">${ev.page_path}</td>
           <td>${ev.source || 'Acesso Direto'}</td>
           <td style="font-size: 0.77rem; color: #94a3b8;">${ev.device} • ${ev.os} (${ev.browser})</td>
-        </tr>
+       </tr>
       `;
     }).join('');
   }
@@ -794,7 +794,7 @@
       });
     } catch (_) {}
 
-    showToast(`⚡ Novo acesso via ${pickSource} registrado em tempo real!`);
+    showToast(`Novo acesso via ${pickSource} registrado em tempo real!`);
     await loadEventsData();
   }
 
@@ -820,7 +820,7 @@
     a.download = `portfolio_acessos_${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
-    showToast('📥 Relatório CSV exportado com sucesso!');
+    showToast('Relatório CSV exportado com sucesso!');
   }
 
   async function clearDemoData() {
@@ -838,7 +838,7 @@
     if (demoCheckbox) demoCheckbox.checked = false;
     includeDemo = false;
 
-    showToast('🗑️ Dados de demonstração ocultados. Exibindo apenas acessos 100% reais!');
+    showToast('Dados de demonstração ocultados. Exibindo apenas acessos 100% reais!');
     await loadEventsData();
   }
 
@@ -886,7 +886,7 @@
           : `${window.location.origin}/`;
         const fullUrl = `${prodBase}?utm_source=${utm}`;
         navigator.clipboard?.writeText(fullUrl);
-        showToast(`📋 Copiado: ${fullUrl}`);
+        showToast(`Copiado: ${fullUrl}`);
       });
     });
 

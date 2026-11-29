@@ -52,10 +52,10 @@
         model: 'deterministic-template (Nível 0)',
         effort: 'low',
         savings_pct: 100,
-        text: '🛡️ **Guardrail de Segurança Ativado:** Este assistente opera em modo somente leitura, sem acesso a credenciais, chaves de API ou execução de comandos arbitrários.\n\nPosso ajudar com informações sobre **Guilherme Antunes**, seus **5 projetos em produção**, sua **stack técnica** ou guiar sua navegação pelo portfólio!',
+        text: '**Guardrail de Segurança Ativado:** Este assistente opera em modo somente leitura, sem acesso a credenciais, chaves de API ou execução de comandos arbitrários.\n\nPosso ajudar com informações sobre **Guilherme Antunes**, seus **5 projetos em produção**, sua **stack técnica** ou guiar sua navegação pelo portfólio!',
         actions: [
-          { label: '⚡ Ver Segurança AST & Guardrails', type: 'scroll', target: '#flagship', tab: 'tab-challenges' },
-          { label: '🤖 Testar Simulador Multi-Agente', type: 'scroll', target: '#flagship', tab: 'tab-simulator' }
+          { label: 'Ver Segurança AST & Guardrails', type: 'scroll', target: '#flagship', tab: 'tab-challenges' },
+          { label: 'Testar Simulador Multi-Agente', type: 'scroll', target: '#flagship', tab: 'tab-simulator' }
         ]
       };
     }
@@ -73,12 +73,12 @@
         model: 'deterministic-template (Nível 0)',
         effort: 'low',
         savings_pct: 100,
-        text: 'Olá! 👋 Sou o **Guia IA do Portfólio de Guilherme Antunes**.\n\nPosso responder perguntas sobre a **trajetória profissional** (Drogaria Araujo, MRV & Co, Fictor), **formação e certificações**, detalhar qualquer um dos **5 projetos em produção** ou **guiar você direto até a seção desejada**.',
+        text: 'Olá! Sou o **Guia IA do Portfólio de Guilherme Antunes**.\n\nPosso responder perguntas sobre a **trajetória profissional** (Drogaria Araujo, MRV & Co, Fictor), **formação e certificações**, detalhar qualquer um dos **5 projetos em produção** ou **guiar você direto até a seção desejada**.',
         actions: [
-          { label: '🧭 Tour pelos 5 Projetos', type: 'scroll', target: '#flagship' },
-          { label: '💼 Trajetória Profissional', type: 'scroll', target: '#about' },
-          { label: '🛠️ Stack & Habilidades', type: 'scroll', target: '#skills' },
-          { label: '✉️ Falar com Guilherme', type: 'modal', modal: 'email' }
+          { label: 'Tour pelos 5 Projetos', type: 'scroll', target: '#flagship' },
+          { label: 'Trajetória Profissional', type: 'scroll', target: '#about' },
+          { label: 'Stack & Habilidades', type: 'scroll', target: '#skills' },
+          { label: 'Falar com Guilherme', type: 'modal', modal: 'email' }
         ]
       };
     }
@@ -102,8 +102,8 @@
           text: 'Você pode enviar um e-mail direto para **gads1208@gmail.com**!\n\nClique abaixo para abrir o compositor interativo com atalhos para **Gmail Web**, **Outlook Web**, **App Padrão** ou **copiar o endereço em 1 clique**.',
           autoAction: wantsNavigation || hasAnyPhrase(norm, ['mandar', 'enviar', 'escrever', 'abrir']) ? { type: 'modal', modal: 'email' } : null,
           actions: [
-            { label: '✉️ Abrir Compositor de E-mail', type: 'modal', modal: 'email' },
-            { label: '📍 Ir para Seção de Contato', type: 'scroll', target: '#contact' }
+            { label: 'Abrir Compositor de E-mail', type: 'modal', modal: 'email' },
+            { label: 'Ir para Seção de Contato', type: 'scroll', target: '#contact' }
           ]
         })
       },
@@ -120,10 +120,10 @@
           text: 'Aqui estão os canais diretos de **Guilherme Antunes da Silva** (Belo Horizonte - MG):\n\n• **LinkedIn:** `linkedin.com/in/guilherme-antunes-206031235`\n• **GitHub:** `github.com/Gads1208`\n• **E-mail:** `gads1208@gmail.com`\n• **WhatsApp:** `(32) 99998-4457`\n\nDisponível para posições de **Liderança Técnica**, **Engenharia de Dados**, **Lakehouse** e **IA Generativa**.',
           autoAction: wantsNavigation ? { type: 'scroll', target: '#contact' } : null,
           actions: [
-            { label: '📍 Ir para Contato', type: 'scroll', target: '#contact' },
-            { label: '✉️ Enviar E-mail Agora', type: 'modal', modal: 'email' },
-            { label: '💬 Abrir WhatsApp ↗', type: 'external', url: 'https://wa.me/5532999984457' },
-            { label: '🔗 LinkedIn ↗', type: 'external', url: 'https://linkedin.com/in/guilherme-antunes-206031235/' }
+            { label: 'Ir para Contato', type: 'scroll', target: '#contact' },
+            { label: 'Enviar E-mail Agora', type: 'modal', modal: 'email' },
+            { label: 'Abrir WhatsApp ↗', type: 'external', url: 'https://wa.me/5532999984457' },
+            { label: 'LinkedIn ↗', type: 'external', url: 'https://linkedin.com/in/guilherme-antunes-206031235/' }
           ]
         })
       },
@@ -139,8 +139,8 @@
           text: 'Atualmente (**10/2026 – Presente**), Guilherme atua como **Analista de Dados Sênior na Drogaria Araujo S/A** (Belo Horizonte, MG).\n\n**Principais entregas em produção:**\n• Migração de bancos legados **SQL Server / SSIS** para nuvem **AWS** com **AWS Glue (PySpark)**, **DMS** e **Amazon S3**;\n• **Arquitetura Medallion em 4 camadas** (Landing Parquet, Bronze, Silver e Gold em **Apache Iceberg**);\n• Padrão **PREP** com otimização JDBC bounds, carga incremental `MERGE INTO` e Surrogate Keys no **Amazon Redshift**;\n• Orquestração com **Apache Airflow (MWAA)**, **Glue Crawlers**, **Athena** e CI/CD no **Azure DevOps**.',
           autoAction: wantsNavigation ? { type: 'scroll', target: '#about' } : null,
           actions: [
-            { label: '💼 Ver Trajetória Completa', type: 'scroll', target: '#about' },
-            { label: '🛠️ Ver Stack AWS & Dados', type: 'scroll', target: '#skills' }
+            { label: 'Ver Trajetória Completa', type: 'scroll', target: '#about' },
+            { label: 'Ver Stack AWS & Dados', type: 'scroll', target: '#skills' }
           ]
         })
       },
@@ -150,7 +150,7 @@
         build: () => ({
           text: 'Na **MRV & Co** (**04/2026 – 10/2026**), Guilherme atuou como **Analista de Dados Sênior (Referência Técnica)**:\n\n• Liderança em projetos de adoção **segura, ética e eficiente de IA Generativa** nas rotinas analíticas;\n• Padronização de modelagem e dashboards em **Power BI**;\n• Governança e Qualidade de Dados com **dbt** (code review e mentoria de pares);\n• Pipelines escaláveis com **Apache Airflow**, **GCP / BigQuery** e automações em **Python**.',
           autoAction: wantsNavigation ? { type: 'scroll', target: '#about' } : null,
-          actions: [{ label: '💼 Ver Linha do Tempo', type: 'scroll', target: '#about' }]
+          actions: [{ label: 'Ver Linha do Tempo', type: 'scroll', target: '#about' }]
         })
       },
       {
@@ -164,7 +164,7 @@
         build: () => ({
           text: 'Na **Fictor Alimentos**, Guilherme teve evolução rápida em duas posições:\n\n• **Especialista de Data Analytics — Líder Técnico (08/2025 – 03/2026):** estruturação do setor de dados, migração para **Lakehouse Azure Databricks (Medallion)**, **Unity Catalog**, governança **Power BI Enterprise (RLS/OLS)**, mentoria de squads e bases para ML/IA.\n• **Analista de Dados / BI Sênior (02/2025 – 08/2025):** pipelines ELT com **Airbyte**, **Apache Airflow**, CI/CD de **dbt** no **Azure DevOps** e implantação de **Self-Service BI**.',
           autoAction: wantsNavigation ? { type: 'scroll', target: '#about' } : null,
-          actions: [{ label: '💼 Ver Trajetória Profissional', type: 'scroll', target: '#about' }]
+          actions: [{ label: 'Ver Trajetória Profissional', type: 'scroll', target: '#about' }]
         })
       },
       {
@@ -179,8 +179,8 @@
           text: '**Trajetória Profissional de Guilherme Antunes:**\n\n1. **Drogaria Araujo S/A (10/2026 – Presente):** Analista de Dados Sênior — AWS Glue/PySpark, Iceberg Medallion 4 camadas, Redshift, Airflow MWAA.\n2. **MRV & Co (04/2026 – 10/2026):** Analista de Dados Sênior (Ref. Técnica) — IA Generativa segura, dbt, Airflow, GCP BigQuery, Power BI.\n3. **Fictor Alimentos (08/2025 – 03/2026):** Especialista de Data Analytics (Líder Técnico) — Azure Databricks, Unity Catalog, Power BI Enterprise.\n4. **Fictor Alimentos (02/2025 – 08/2025):** Analista de Dados / BI Sênior — Airbyte, Airflow, dbt CI/CD e Self-Service BI.',
           autoAction: wantsNavigation ? { type: 'scroll', target: '#about' } : null,
           actions: [
-            { label: '💼 Ir para Trajetória Completa', type: 'scroll', target: '#about' },
-            { label: '🎓 Ver Formação & Certificações', type: 'scroll', target: '#about' }
+            { label: 'Ir para Trajetória Completa', type: 'scroll', target: '#about' },
+            { label: 'Ver Formação & Certificações', type: 'scroll', target: '#about' }
           ]
         })
       },
@@ -195,7 +195,7 @@
         build: () => ({
           text: '**Formação Acadêmica:**\n• **Pós-Graduação em IA Generativa e Aplicações Avançadas** — Anhanguera (`06/2026 – 11/2026`)\n• **Tecnólogo em Ciência de Dados** — Uniube (`Concluído: 03/2026`)\n• **Bacharelado em Engenharia de Produção** — UniCesumar (`Concluído: 05/2025`)\n\n**Certificações de Destaque (6):**\nFundamentos do Databricks, Introdução à IA Generativa (Google), SQL Avançado & Google BigQuery (Udemy), Formação Engenharia de Dados/Python & dbt, Liderança e Gestão de Pessoas (Hashtag) e Trilha AI & Análise de Dados (Hashtag).',
           autoAction: wantsNavigation ? { type: 'scroll', target: '#about' } : null,
-          actions: [{ label: '🎓 Ver Formação no Portfólio', type: 'scroll', target: '#about' }]
+          actions: [{ label: 'Ver Formação no Portfólio', type: 'scroll', target: '#about' }]
         })
       },
       {
@@ -210,9 +210,9 @@
           text: '**Guilherme Antunes da Silva** é Especialista e Líder Técnico em **Engenharia de Dados & IA Generativa**, baseado em **Belo Horizonte - MG**.\n\nCombina formação multidisciplinar em **Engenharia de Produção**, **Ciência de Dados** e **Pós-Graduação em IA Generativa**, com forte atuação em arquiteturas **Lakehouse / Medallion** (AWS Glue/Iceberg, Azure Databricks, GCP BigQuery, dbt, Airflow) e orquestração segura de **Agentes de IA (MCP, AST SQL, Multi-Agente)** conectando engenharia à decisão **C-level**.',
           autoAction: wantsNavigation ? { type: 'scroll', target: '#about' } : null,
           actions: [
-            { label: '👤 Ir para Sobre Mim', type: 'scroll', target: '#about' },
-            { label: '🚀 Explorar 5 Projetos', type: 'scroll', target: '#flagship' },
-            { label: '✉️ Entrar em Contato', type: 'modal', modal: 'email' }
+            { label: 'Ir para Sobre Mim', type: 'scroll', target: '#about' },
+            { label: 'Explorar 5 Projetos', type: 'scroll', target: '#flagship' },
+            { label: 'Entrar em Contato', type: 'modal', modal: 'email' }
           ]
         })
       },
@@ -229,8 +229,8 @@
           text: 'A **Arquitetura da Northwind AI Enterprise Platform** integra 6 camadas em produção:\n\n1. **Bronze:** 8 tabelas brutas do PostgreSQL 15 orquestradas por Apache Airflow 2.8.\n2. **Silver (Star Schema dbt):** 4 modelos dimensionais (`fct_orders`, `dim_customers`, `dim_products`, `dim_employees`) + **16 testes automatizados**.\n3. **Gold:** Business Marts com consultas `< 25ms`.\n4. **Servidor MCP:** protocolo oficial expondo 6+ ferramentas universais.\n5. **Multi-Agente & AST (`sqlglot`):** 5 agentes com roteamento Gemini 4 (`Hydrogen`/`Neon`/`Argon`), Circuit Breaker e proteção 100% `SELECT-only`.\n6. **BI Dashboard:** React 18 com **14 páginas analíticas** e assistente contextual.',
           autoAction: { type: 'scroll', target: '#flagship', tab: 'tab-architecture' },
           actions: [
-            { label: '🏗️ Abrir Inspetor de Arquitetura', type: 'scroll', target: '#flagship', tab: 'tab-architecture' },
-            { label: '🚀 Acessar Northwind BI Live ↗', type: 'external', url: 'https://northwind-data-pipeline.onrender.com' }
+            { label: 'Abrir Inspetor de Arquitetura', type: 'scroll', target: '#flagship', tab: 'tab-architecture' },
+            { label: 'Acessar Northwind BI Live ↗', type: 'external', url: 'https://northwind-data-pipeline.onrender.com' }
           ]
         })
       },
@@ -246,8 +246,8 @@
           text: 'O **Simulador Multi-Agente (Harness Gemini 4)** demonstra em tempo real:\n\n• **Downgrade by Default:** inicia no menor tier capaz (`Nível 0` → `Hydrogen` → `Neon` → `Argon`), economizando até **~70% em tokens**;\n• **Gate Determinístico AST (`sqlglot`):** valida a árvore sintática em `< 1ms` bloqueando `DROP`, `DELETE`, `ALTER`, `UPDATE`, `TRUNCATE` e múltiplos statements;\n• **Circuit Breaker:** se uma query falha no tier leve, nunca repete no mesmo modelo — escala automaticamente anexando o erro exato.',
           autoAction: { type: 'scroll', target: '#flagship', tab: 'tab-simulator' },
           actions: [
-            { label: '🤖 Abrir Simulador Multi-Agente', type: 'scroll', target: '#flagship', tab: 'tab-simulator' },
-            { label: '⚡ Ver Desafios Técnicos', type: 'scroll', target: '#flagship', tab: 'tab-challenges' }
+            { label: 'Abrir Simulador Multi-Agente', type: 'scroll', target: '#flagship', tab: 'tab-simulator' },
+            { label: 'Ver Desafios Técnicos', type: 'scroll', target: '#flagship', tab: 'tab-challenges' }
           ]
         })
       },
@@ -264,9 +264,9 @@
           text: '**Northwind AI Enterprise Platform** é o projeto flagship do portfólio:\n\n• **Pipeline Medallion + Star Schema:** PostgreSQL 15, dbt (16+ testes) e Apache Airflow;\n• **IA Segura com MCP:** 5 agentes especializados (SQL, Analyst, Visualization, Insight, Doc) + validador sintático **AST (`sqlglot`)**;\n• **Dashboard Executivo React 18:** **14 páginas analíticas** com gráficos dinâmicos, Data Storytelling e Chatbot IA contextual.\n• **Infraestrutura:** 8 microserviços via Docker Compose (FastAPI, Redis, Nginx, Prometheus).',
           autoAction: wantsNavigation ? { type: 'scroll', target: '#flagship', tab: 'tab-overview' } : null,
           actions: [
-            { label: '📊 Ver Case Northwind BI', type: 'scroll', target: '#flagship', tab: 'tab-overview' },
-            { label: '🏗️ Ver Arquitetura', type: 'scroll', target: '#flagship', tab: 'tab-architecture' },
-            { label: '🚀 Abrir Dashboard Online ↗', type: 'external', url: 'https://northwind-data-pipeline.onrender.com' }
+            { label: 'Ver Case Northwind BI', type: 'scroll', target: '#flagship', tab: 'tab-overview' },
+            { label: 'Ver Arquitetura', type: 'scroll', target: '#flagship', tab: 'tab-architecture' },
+            { label: 'Abrir Dashboard Online ↗', type: 'external', url: 'https://northwind-data-pipeline.onrender.com' }
           ]
         })
       },
@@ -282,9 +282,9 @@
           text: '**Car Price AI — Previsão com Redes Neurais (Deep Learning & MLOps):**\n\n• **Modelo:** Redes Neurais Artificiais (**MLP**) com pipeline Scikit-Learn `ColumnTransformer` **100% livre de Data Leakage** e target logarítmica;\n• **Métricas reais:** **R² = 0.8359**, **MAE = € 1.481**, treinado sobre **370k+ veículos usados** com inferência em **`< 1s`**;\n• **Deploy:** Aplicativo interativo em **Streamlit + Docker** em produção no Render.',
           autoAction: wantsNavigation ? { type: 'scroll', target: '#car-price-ai' } : null,
           actions: [
-            { label: '🚗 Ir para Car Price AI', type: 'scroll', target: '#car-price-ai' },
-            { label: '🚀 Abrir Simulador Online ↗', type: 'external', url: 'https://car-price-predictor-cjac.onrender.com/' },
-            { label: '💻 Ver Código GitHub ↗', type: 'external', url: 'https://github.com/Gads1208/Redes_Neurais' }
+            { label: 'Ir para Car Price AI', type: 'scroll', target: '#car-price-ai' },
+            { label: 'Abrir Simulador Online ↗', type: 'external', url: 'https://car-price-predictor-cjac.onrender.com/' },
+            { label: 'Ver Código GitHub ↗', type: 'external', url: 'https://github.com/Gads1208/Redes_Neurais' }
           ]
         })
       },
@@ -300,9 +300,9 @@
           text: '**Northwind AI Agent — Chatbot Autônomo no Telegram:**\n\n• Construído com **Agent Skills do OpenClaw** + **Google Gemini** integrado à **Telegram Bot API**;\n• Consulta **16.282 pedidos** em SQLite com **Safe SQL Guardrail (zero injections)**, memória isolada por `chat_id` e tempo de resposta **`< 2s`**;\n• Disponível **24/7** diretamente pelo Telegram Web ou App.',
           autoAction: wantsNavigation ? { type: 'scroll', target: '#telegram-bot' } : null,
           actions: [
-            { label: '🤖 Ir para Bot Telegram', type: 'scroll', target: '#telegram-bot' },
-            { label: '💬 Conversar no Telegram ↗', type: 'external', url: 'https://t.me/Guilherme_northwind_bot' },
-            { label: '💻 Código no GitHub ↗', type: 'external', url: 'https://github.com/Gads1208/openclaw-northwind-bot' }
+            { label: 'Ir para Bot Telegram', type: 'scroll', target: '#telegram-bot' },
+            { label: 'Conversar no Telegram ↗', type: 'external', url: 'https://t.me/Guilherme_northwind_bot' },
+            { label: 'Código no GitHub ↗', type: 'external', url: 'https://github.com/Gads1208/openclaw-northwind-bot' }
           ]
         })
       },
@@ -318,8 +318,8 @@
           text: '**Northwind Gourmet Market — E-Commerce com Jev IA (TypeSafe AI):**\n\n• Loja virtual com **77 produtos artesanais** em 8 categorias minerando **16.282 cestas** e **609.283 registros** de `Order Details`;\n• Motor **Two-Stage Re-ranking** com **Jev 1.13 (`jev-latest` / System One)** usando primitivas probabilísticas tipadas: **`Choice`**, **`Score` (1–4)** e **`Noul`**;\n• Confiança matemática por entropia normalizada (`1 - H(P)/log₂(K)`), inferência **`< 300ms`** e arquitetura híbrida Cloud + fallback local calibrado.',
           autoAction: wantsNavigation ? { type: 'scroll', target: '#northwind-jev-store' } : null,
           actions: [
-            { label: '🛍️ Ir para Loja Jev IA', type: 'scroll', target: '#northwind-jev-store' },
-            { label: '🚀 Abrir Loja Online ↗', type: 'external', url: 'https://northwind-market-jev.onrender.com' }
+            { label: 'Ir para Loja Jev IA', type: 'scroll', target: '#northwind-jev-store' },
+            { label: 'Abrir Loja Online ↗', type: 'external', url: 'https://northwind-market-jev.onrender.com' }
           ]
         })
       },
@@ -335,9 +335,9 @@
           text: '**GitDigest — Auditoria de Branches, IA & Relatórios Executivos em PDF:**\n\n• Conecta direto à **API REST do GitHub v3** (até **5.000 req/h** com PAT armazenado 100% client-side no LocalStorage);\n• Compara diffs entre branches, classifica commits em **6 categorias semânticas** usando **Google Gemini** (com fallback heurístico Nível 0);\n• Exporta **relatórios executivos em PDF A4** prontos para auditoria e gestão.',
           autoAction: wantsNavigation ? { type: 'scroll', target: '#gitdigest' } : null,
           actions: [
-            { label: '📄 Ir para GitDigest', type: 'scroll', target: '#gitdigest' },
-            { label: '🚀 Abrir GitDigest Online ↗', type: 'external', url: 'https://repo-change-summary.onrender.com' },
-            { label: '💻 Ver Código GitHub ↗', type: 'external', url: 'https://github.com/Gads1208/repo-change-summary' }
+            { label: 'Ir para GitDigest', type: 'scroll', target: '#gitdigest' },
+            { label: 'Abrir GitDigest Online ↗', type: 'external', url: 'https://repo-change-summary.onrender.com' },
+            { label: 'Ver Código GitHub ↗', type: 'external', url: 'https://github.com/Gads1208/repo-change-summary' }
           ]
         })
       },
@@ -350,14 +350,14 @@
           return s;
         },
         build: () => ({
-          text: 'Guilherme possui **5 projetos completos em produção** (todos com links ao vivo e código aberto):\n\n1. **📊 Northwind AI Enterprise Platform:** Lakehouse Medallion (dbt/Airflow) + Servidor MCP + 5 Agentes IA + Dashboard React de 14 telas.\n2. **🤖 Bot Telegram (OpenClaw + Gemini):** Analista virtual 24/7 no Telegram sobre 16.282 pedidos com SQL seguro.\n3. **🛍️ Loja Gourmet Jev IA:** E-commerce com recomendador probabilístico TypeSafe AI (`Choice`, `Score`, `Noul`) sobre 609k registros.\n4. **📄 GitDigest:** Auditoria de branches via GitHub API + síntese Gemini + exportação em PDF A4.\n5. **🚗 Car Price AI:** Deep Learning (Redes Neurais MLP, R² = 0.8359) sobre 370k+ veículos em Streamlit + Docker.',
+          text: 'Guilherme possui **5 projetos completos em produção** (todos com links ao vivo e código aberto):\n\n1. **Northwind AI Enterprise Platform:** Lakehouse Medallion (dbt/Airflow) + Servidor MCP + 5 Agentes IA + Dashboard React de 14 telas.\n2. **Bot Telegram (OpenClaw + Gemini):** Analista virtual 24/7 no Telegram sobre 16.282 pedidos com SQL seguro.\n3. **Loja Gourmet Jev IA:** E-commerce com recomendador probabilístico TypeSafe AI (`Choice`, `Score`, `Noul`) sobre 609k registros.\n4. **GitDigest:** Auditoria de branches via GitHub API + síntese Gemini + exportação em PDF A4.\n5. **Car Price AI:** Deep Learning (Redes Neurais MLP, R² = 0.8359) sobre 370k+ veículos em Streamlit + Docker.',
           autoAction: wantsNavigation ? { type: 'scroll', target: '#flagship' } : null,
           actions: [
-            { label: '📊 Northwind BI', type: 'scroll', target: '#flagship' },
-            { label: '🤖 Bot Telegram', type: 'scroll', target: '#telegram-bot' },
-            { label: '🛍️ Loja Jev IA', type: 'scroll', target: '#northwind-jev-store' },
-            { label: '📄 GitDigest', type: 'scroll', target: '#gitdigest' },
-            { label: '🚗 Car Price AI', type: 'scroll', target: '#car-price-ai' }
+            { label: 'Northwind BI', type: 'scroll', target: '#flagship' },
+            { label: 'Bot Telegram', type: 'scroll', target: '#telegram-bot' },
+            { label: 'Loja Jev IA', type: 'scroll', target: '#northwind-jev-store' },
+            { label: 'GitDigest', type: 'scroll', target: '#gitdigest' },
+            { label: 'Car Price AI', type: 'scroll', target: '#car-price-ai' }
           ]
         })
       },
@@ -372,9 +372,9 @@
         build: () => ({
           text: '**Comparativo rápido para escolher o projeto certo:**\n\n• **Engenharia de Dados + MCP + Multi-Agente:** **Northwind BI** (dbt, Airflow, PostgreSQL, AST `sqlglot`, 14 telas).\n• **Agentes Conversacionais / Bots:** **Bot Telegram OpenClaw** (interação natural 24/7 com SQL seguro).\n• **IA Probabilística & Recomendação:** **Loja Jev IA** (Two-Stage Re-ranking com `Choice`, `Score`, `Noul`).\n• **Produtividade Dev / Auditoria Git:** **GitDigest** (GitHub API v3 + Gemini + PDF A4).\n• **Machine Learning / Deep Learning clássico:** **Car Price AI** (Redes Neurais MLP, zero Data Leakage, R² = 0.8359).',
           actions: [
-            { label: '📊 Ver Northwind BI', type: 'scroll', target: '#flagship' },
-            { label: '🚗 Ver Car Price AI', type: 'scroll', target: '#car-price-ai' },
-            { label: '🛍️ Ver Loja Jev IA', type: 'scroll', target: '#northwind-jev-store' }
+            { label: 'Ver Northwind BI', type: 'scroll', target: '#flagship' },
+            { label: 'Ver Car Price AI', type: 'scroll', target: '#car-price-ai' },
+            { label: 'Ver Loja Jev IA', type: 'scroll', target: '#northwind-jev-store' }
           ]
         })
       },
@@ -390,8 +390,8 @@
           text: '**Stack Técnica Principal de Guilherme Antunes:**\n\n• **Engenharia de Dados & Cloud:** AWS (Glue, PySpark, S3, DMS, Redshift, Athena, MWAA), Azure Databricks, Unity Catalog, GCP BigQuery, Apache Iceberg, dbt, Airflow, Airbyte, PostgreSQL e SQL Server.\n• **IA Generativa & Agentes:** Google Gemini, Claude, OpenAI, **Model Context Protocol (MCP)**, Multi-Agentes, Text-to-SQL seguro (AST `sqlglot`), TypeSafe AI (Jev) e OpenClaw.\n• **BI & Frontend:** Power BI Enterprise (DAX, RLS/OLS), React 18, Vite, TypeScript, JavaScript, TailwindCSS, Recharts e Streamlit.\n• **DevOps & Qualidade:** Docker/Compose, GitHub Actions, Azure DevOps, Prometheus, OpenTelemetry e Python (PEP 8/Black/Flake8).',
           autoAction: wantsNavigation ? { type: 'scroll', target: '#skills' } : null,
           actions: [
-            { label: '🛠️ Ir para Habilidades', type: 'scroll', target: '#skills' },
-            { label: '💼 Ver Aplicação em Produção', type: 'scroll', target: '#about' }
+            { label: 'Ir para Habilidades', type: 'scroll', target: '#skills' },
+            { label: 'Ver Aplicação em Produção', type: 'scroll', target: '#about' }
           ]
         })
       },
@@ -405,7 +405,7 @@
         },
         build: () => ({
           text: 'Este portfólio inclui um **Dashboard de Telemetria de Acessos** próprio (`analytics.html`, atalho `Shift + A`), que rastreia pageviews, seções visualizadas, origem de tráfego (UTM/Referrer) e cliques em projetos e canais de contato.',
-          actions: [{ label: '📊 Abrir Dashboard de Acessos', type: 'external', url: 'analytics.html' }]
+          actions: [{ label: 'Abrir Dashboard de Acessos', type: 'external', url: 'analytics.html' }]
         })
       },
       {
@@ -417,7 +417,7 @@
           return s;
         },
         build: () => ({
-          text: '**Roteiro Guiado pelo Portfólio (escolha por onde ir):**\n\n1. **🚀 Flagship Northwind BI:** arquitetura Medallion + MCP + Simulador Multi-Agente ao vivo.\n2. **🤖 Ecossistema IA:** Bot Telegram (OpenClaw), Loja Jev IA, GitDigest (PDF + Gemini) e Car Price AI (Redes Neurais).\n3. **🛠️ Stack Técnica:** ferramentas de Dados, Cloud (AWS/Azure/GCP), IA e Frontend.\n4. **👤 Sobre Mim & Trajetória:** Drogaria Araujo, MRV & Co, Fictor Alimentos, formação e certificações.\n5. **✉️ Contato Direto:** e-mail interativo, WhatsApp, LinkedIn e GitHub.',
+          text: '**Roteiro Guiado pelo Portfólio (escolha por onde ir):**\n\n1. **Flagship Northwind BI:** arquitetura Medallion + MCP + Simulador Multi-Agente ao vivo.\n2. **Ecossistema IA:** Bot Telegram (OpenClaw), Loja Jev IA, GitDigest (PDF + Gemini) e Car Price AI (Redes Neurais).\n3. **Stack Técnica:** ferramentas de Dados, Cloud (AWS/Azure/GCP), IA e Frontend.\n4. **Sobre Mim & Trajetória:** Drogaria Araujo, MRV & Co, Fictor Alimentos, formação e certificações.\n5. **Contato Direto:** e-mail interativo, WhatsApp, LinkedIn e GitHub.',
           actions: [
             { label: '1. Flagship Northwind', type: 'scroll', target: '#flagship' },
             { label: '2. Simulador IA', type: 'scroll', target: '#flagship', tab: 'tab-simulator' },
@@ -449,10 +449,10 @@
         savings_pct: 100,
         text: 'Meu foco é exclusivo no **portfólio de Guilherme Antunes da Silva** (carreira em Engenharia de Dados & IA, projetos em produção, arquitetura técnica e contato).\n\nNão encontrei essa informação específica no portfólio — mas posso te mostrar os **5 projetos ao vivo**, a **trajetória profissional** (Drogaria Araujo, MRV & Co, Fictor), a **stack técnica** ou os **canais de contato**!',
         actions: [
-          { label: '🚀 Ver 5 Projetos', type: 'scroll', target: '#flagship' },
-          { label: '💼 Trajetória & Formação', type: 'scroll', target: '#about' },
-          { label: '🛠️ Stack Técnica', type: 'scroll', target: '#skills' },
-          { label: '✉️ Contato Direto', type: 'modal', modal: 'email' }
+          { label: 'Ver 5 Projetos', type: 'scroll', target: '#flagship' },
+          { label: 'Trajetória & Formação', type: 'scroll', target: '#about' },
+          { label: 'Stack Técnica', type: 'scroll', target: '#skills' },
+          { label: 'Contato Direto', type: 'modal', modal: 'email' }
         ]
       };
     }
@@ -567,10 +567,10 @@
       } else {
         const metaHtml = payload.model
           ? `<div class="ai-meta-bar">
-               <span class="ai-meta-pill">⚡ ${escapeHtml(payload.model)}</span>
+               <span class="ai-meta-pill">${escapeHtml(payload.model)}</span>
                <span class="ai-meta-pill ai-meta-conf">Acurácia ${Math.round((payload.confidence || 0.96) * 100)}%</span>
                <span class="ai-meta-id">${escapeHtml(payload.correlation_id || '')}</span>
-             </div>`
+            </div>`
           : '';
 
         const bubble = document.createElement('div');
@@ -669,14 +669,14 @@
 
     // Initial welcome message
     appendMessage('agent', {
-      text: 'Olá! 👋 Sou o **Guia IA do Portfólio de Guilherme Antunes**.\n\nPergunte qualquer coisa sobre **experiência profissional** (Drogaria Araujo, MRV & Co, Fictor), **formação**, **stack** ou **os 5 projetos em produção** — eu também posso **navegar pela página por você**!',
+      text: 'Olá! Sou o **Guia IA do Portfólio de Guilherme Antunes**.\n\nPergunte qualquer coisa sobre **experiência profissional** (Drogaria Araujo, MRV & Co, Fictor), **formação**, **stack** ou **os 5 projetos em produção** — eu também posso **navegar pela página por você**!',
       model: 'Hybrid Grounded AI',
       confidence: 0.98,
       actions: [
-        { label: '🚀 Ver 5 Projetos', type: 'scroll', target: '#flagship' },
-        { label: '💼 Trajetória Atual', type: 'scroll', target: '#about' },
-        { label: '🤖 Simulador MCP', type: 'scroll', target: '#flagship', tab: 'tab-simulator' },
-        { label: '✉️ Enviar E-mail', type: 'modal', modal: 'email' }
+        { label: 'Ver 5 Projetos', type: 'scroll', target: '#flagship' },
+        { label: 'Trajetória Atual', type: 'scroll', target: '#about' },
+        { label: 'Simulador MCP', type: 'scroll', target: '#flagship', tab: 'tab-simulator' },
+        { label: 'Enviar E-mail', type: 'modal', modal: 'email' }
       ]
     });
   }

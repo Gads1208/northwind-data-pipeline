@@ -60,8 +60,8 @@
       };
     });
 
-    // Add 160 subtle floating micro-stardust tiles around the portrait edges (Vadim Carazan look)
-    const ambientColors = ['#ffffff', '#e0f2fe', '#93c5fd', '#a5b4fc', '#c4b5fd', '#6ee7b7', '#38bdf8'];
+    // Add 160 subtle floating micro-stardust tiles around the portrait edges (KAIRON gold-ember palette)
+    const ambientColors = ['#fffdf7', '#fbb540', '#f0653b', '#fde68a', '#f59e0b', '#e7e2d5', '#d97706'];
     for (let i = 0; i < 160; i++) {
       const a = Math.random() * Math.PI * 2;
       const dist = 0.24 + Math.random() * 0.48;
@@ -293,7 +293,7 @@
         const half = tilePx * 0.5;
 
         ctx.globalAlpha = alpha;
-        ctx.fillStyle = hoverBoost > 0.45 ? '#e0f2fe' : p.color;
+        ctx.fillStyle = hoverBoost > 0.45 ? '#fef3c7' : p.color;
 
         // Micro-tile square with crisp rounded pixel look
         if (tilePx >= 4.2) {
