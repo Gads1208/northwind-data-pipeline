@@ -33,60 +33,87 @@
     let scrollProgress = 0;
     let startTime = performance.now();
 
-    // Build tile physics entities from pre-computed portrait mosaic
-    const particles = data.tiles.map((t, idx) => {
-      const [gx, gy, size, alpha, color] = t;
-      const seed = (idx * 2654435761) >>> 0;
+    // Build high-performance typed-array particle buffers (60fps for 12,000+ Ultra-HD micro-pixels)
+    const isFlatFormat = Array.isArray(data.palette) && data.stride === 5;
+    const portraitCount = isFlatFormat ? Math.floor(data.tiles.length / 5) : data.tiles.length;
+    const ambientCount = 160;
+    const totalCount = portraitCount + ambientCount;
+
+    const palette = isFlatFormat
+      ? data.palette.concat(['#fffdf7', '#fbb540', '#f0653b', '#fde68a', '#f59e0b', '#e7e2d5', '#d97706'])
+      : [];
+    const ambientPaletteOffset = isFlatFormat ? data.palette.length : 0;
+
+    const gxArr = new Float32Array(totalCount);
+    const gyArr = new Float32Array(totalCount);
+    const sizeArr = new Float32Array(totalCount);
+    const alphaArr = new Float32Array(totalCount);
+    const bxArr = new Float32Array(totalCount);
+    const byArr = new Float32Array(totalCount);
+    const xArr = new Float32Array(totalCount);
+    const yArr = new Float32Array(totalCount);
+    const vxArr = new Float32Array(totalCount);
+    const vyArr = new Float32Array(totalCount);
+    const initDxArr = new Float32Array(totalCount);
+    const initDyArr = new Float32Array(totalCount);
+    const phaseArr = new Float32Array(totalCount);
+    const twinkleArr = new Float32Array(totalCount);
+    const zDepthArr = new Float32Array(totalCount);
+    const colorIdxArr = new Uint16Array(totalCount);
+    const isAmbientArr = new Uint8Array(totalCount);
+    const legacyColors = isFlatFormat ? null : new Array(totalCount);
+
+    for (let i = 0; i < portraitCount; i++) {
+      const seed = (i * 2654435761) >>> 0;
       const angle = ((seed % 360) * Math.PI) / 180;
-      const spread = 140 + (seed % 340);
-      return {
-        gx,
-        gy,
-        size,
-        alpha,
-        color,
-        bx: 0,
-        by: 0,
-        x: 0,
-        y: 0,
-        vx: 0,
-        vy: 0,
-        initDx: Math.cos(angle) * spread,
-        initDy: Math.sin(angle) * spread,
-        phase: (seed % 628) / 100,
-        twinkleSpeed: 0.7 + ((seed % 100) / 100) * 1.8,
-        zDepth: 0.45 + ((seed % 100) / 100) * 1.15,
-        isAmbient: false
-      };
-    });
+      const spread = 120 + (seed % 300);
+      if (isFlatFormat) {
+        const o = i * 5;
+        gxArr[i] = data.tiles[o];
+        gyArr[i] = data.tiles[o + 1];
+        sizeArr[i] = data.tiles[o + 2] * 0.01;
+        alphaArr[i] = data.tiles[o + 3] * 0.01;
+        colorIdxArr[i] = data.tiles[o + 4];
+      } else {
+        const t = data.tiles[i];
+        gxArr[i] = t[0];
+        gyArr[i] = t[1];
+        sizeArr[i] = t[2];
+        alphaArr[i] = t[3];
+        legacyColors[i] = t[4];
+      }
+      initDxArr[i] = Math.cos(angle) * spread;
+      initDyArr[i] = Math.sin(angle) * spread;
+      phaseArr[i] = (seed % 628) / 100;
+      twinkleArr[i] = 0.7 + ((seed % 100) / 100) * 1.6;
+      zDepthArr[i] = 0.45 + ((seed % 100) / 100) * 1.15;
+      isAmbientArr[i] = 0;
+    }
 
     // Add 160 subtle floating micro-stardust tiles around the portrait edges (KAIRON gold-ember palette)
     const ambientColors = ['#fffdf7', '#fbb540', '#f0653b', '#fde68a', '#f59e0b', '#e7e2d5', '#d97706'];
-    for (let i = 0; i < 160; i++) {
+    for (let j = 0; j < ambientCount; j++) {
+      const i = portraitCount + j;
       const a = Math.random() * Math.PI * 2;
       const dist = 0.24 + Math.random() * 0.48;
-      particles.push({
-        gx: data.cols * 0.5 + Math.cos(a) * data.cols * dist * 1.35,
-        gy: data.rows * 0.48 + Math.sin(a) * data.rows * dist * 1.05,
-        size: 0.16 + Math.random() * 0.24,
-        alpha: 0.12 + Math.random() * 0.36,
-        color: ambientColors[i % ambientColors.length],
-        bx: 0,
-        by: 0,
-        x: 0,
-        y: 0,
-        vx: 0,
-        vy: 0,
-        initDx: (Math.random() - 0.5) * 260,
-        initDy: (Math.random() - 0.5) * 260,
-        phase: Math.random() * Math.PI * 2,
-        twinkleSpeed: 0.5 + Math.random() * 1.8,
-        zDepth: 0.8 + Math.random() * 1.4,
-        isAmbient: true
-      });
+      gxArr[i] = data.cols * 0.5 + Math.cos(a) * data.cols * dist * 1.35;
+      gyArr[i] = data.rows * 0.48 + Math.sin(a) * data.rows * dist * 1.05;
+      sizeArr[i] = 0.26 + Math.random() * 0.34;
+      alphaArr[i] = 0.14 + Math.random() * 0.36;
+      if (isFlatFormat) {
+        colorIdxArr[i] = ambientPaletteOffset + (j % ambientColors.length);
+      } else {
+        legacyColors[i] = ambientColors[j % ambientColors.length];
+      }
+      initDxArr[i] = (Math.random() - 0.5) * 260;
+      initDyArr[i] = (Math.random() - 0.5) * 260;
+      phaseArr[i] = Math.random() * Math.PI * 2;
+      twinkleArr[i] = 0.5 + Math.random() * 1.8;
+      zDepthArr[i] = 0.8 + Math.random() * 1.4;
+      isAmbientArr[i] = 1;
     }
 
-    let cellSize = 8;
+    let cellSize = 6;
 
     function layoutTiles(firstInit) {
       const rect = heroSection.getBoundingClientRect();
@@ -102,26 +129,27 @@
 
       // Responsive portrait scaling: crisp and dominant on mobile, tablet, laptop, and 4K
       const isMobile = width < 640;
-      const portraitHeightTarget = height * (isMobile ? 0.66 : 0.86);
+      const portraitHeightTarget = height * (isMobile ? 0.68 : 0.87);
       const portraitWidthTarget = width * (isMobile ? 0.94 : 0.66);
       cellSize = Math.min(portraitHeightTarget / data.rows, portraitWidthTarget / data.cols);
 
       const gridW = data.cols * cellSize;
       const gridH = data.rows * cellSize;
       const offsetX = (width - gridW) / 2;
-      const offsetY = isMobile ? height * 0.11 : Math.max(24, (height - gridH) * 0.32);
+      const offsetY = isMobile ? height * 0.11 : Math.max(22, (height - gridH) * 0.32);
 
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        p.bx = offsetX + p.gx * cellSize;
-        p.by = offsetY + p.gy * cellSize;
+      for (let i = 0; i < totalCount; i++) {
+        const bx = offsetX + gxArr[i] * cellSize;
+        const by = offsetY + gyArr[i] * cellSize;
+        bxArr[i] = bx;
+        byArr[i] = by;
         if (firstInit) {
           if (prefersReducedMotion) {
-            p.x = p.bx;
-            p.y = p.by;
+            xArr[i] = bx;
+            yArr[i] = by;
           } else {
-            p.x = p.bx + p.initDx;
-            p.y = p.by + p.initDy;
+            xArr[i] = bx + initDxArr[i];
+            yArr[i] = by + initDyArr[i];
           }
         }
       }
@@ -214,99 +242,107 @@
 
       const cx = width * 0.5;
       const cy = height * 0.44;
-      const interactRadius = Math.min(width, height) * 0.21;
+      const interactRadius = Math.min(width, height) * 0.20;
+      const interactRadiusSq = interactRadius * interactRadius;
       const scrollWarp = prefersReducedMotion ? 0 : Math.min(1, scrollProgress);
       const introProgress = prefersReducedMotion ? 1 : Math.min(1, t / 1.35);
-      const springK = introProgress < 1 ? 0.085 : 0.11;
-      const damping = 0.80;
+      const springK = introProgress < 1 ? 0.095 : 0.12;
+      const damping = 0.79;
+      const hasPointer = pointer.active && !prefersReducedMotion;
+      const rippleCount = ripples.length;
+      const scrollFade = 1 - scrollWarp * 0.68;
 
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
+      let lastColor = '';
 
-        // Scroll fly-through warp target
-        let tx = p.bx;
-        let ty = p.by;
+      for (let i = 0; i < totalCount; i++) {
+        const bx = bxArr[i];
+        const by = byArr[i];
+        const z = zDepthArr[i];
+        const isAmb = isAmbientArr[i] === 1;
+
+        let tx = bx;
+        let ty = by;
         if (scrollWarp > 0.005) {
-          const factor = 1 + scrollWarp * 0.55 * p.zDepth;
-          tx = cx + (p.bx - cx) * factor;
-          ty = cy + (p.by - cy) * factor - scrollWarp * 45 * p.zDepth;
+          const factor = 1 + scrollWarp * 0.55 * z;
+          tx = cx + (bx - cx) * factor;
+          ty = cy + (by - cy) * factor - scrollWarp * 45 * z;
         }
 
-        if (p.isAmbient && !prefersReducedMotion) {
-          tx += Math.sin(t * 0.65 + p.phase) * 7;
-          ty += Math.cos(t * 0.55 + p.phase) * 7;
+        if (isAmb && !prefersReducedMotion) {
+          const ph = phaseArr[i];
+          tx += Math.sin(t * 0.65 + ph) * 7;
+          ty += Math.cos(t * 0.55 + ph) * 7;
         }
 
-        // Spring towards target
-        p.vx += (tx - p.x) * springK;
-        p.vy += (ty - p.y) * springK;
+        let px = xArr[i];
+        let py = yArr[i];
+        let vx = vxArr[i] + (tx - px) * springK;
+        let vy = vyArr[i] + (ty - py) * springK;
 
         let hoverBoost = 0;
 
         // Cursor radial repulsion + glow bloom
-        if (pointer.active && !prefersReducedMotion) {
-          const dx = p.x - pointer.x;
-          const dy = p.y - pointer.y;
+        if (hasPointer) {
+          const dx = px - pointer.x;
+          const dy = py - pointer.y;
           const distSq = dx * dx + dy * dy;
-          if (distSq < interactRadius * interactRadius && distSq > 0.1) {
+          if (distSq < interactRadiusSq && distSq > 0.1) {
             const dist = Math.sqrt(distSq);
-            const force = (1 - dist / interactRadius);
-            const push = force * force * 9.5;
-            p.vx += (dx / dist) * push;
-            p.vy += (dy / dist) * push;
+            const force = 1 - dist / interactRadius;
+            const push = force * force * 8.8;
+            vx += (dx / dist) * push;
+            vy += (dy / dist) * push;
             hoverBoost = force;
           }
         }
 
         // Ripple shockwaves
-        for (let r = 0; r < ripples.length; r++) {
+        for (let r = 0; r < rippleCount; r++) {
           const rp = ripples[r];
-          const dx = p.x - rp.x;
-          const dy = p.y - rp.y;
+          const dx = px - rp.x;
+          const dy = py - rp.y;
           const dist = Math.sqrt(dx * dx + dy * dy) || 1;
           const ringDelta = Math.abs(dist - rp.radius);
           if (ringDelta < 46) {
-            const wave = (1 - ringDelta / 46) * rp.strength * 7.5;
-            p.vx += (dx / dist) * wave;
-            p.vy += (dy / dist) * wave;
-            hoverBoost = Math.max(hoverBoost, (1 - ringDelta / 46) * rp.strength);
+            const waveRatio = 1 - ringDelta / 46;
+            const wave = waveRatio * rp.strength * 7.2;
+            vx += (dx / dist) * wave;
+            vy += (dy / dist) * wave;
+            const rb = waveRatio * rp.strength;
+            if (rb > hoverBoost) hoverBoost = rb;
           }
         }
 
-        p.vx *= damping;
-        p.vy *= damping;
-        p.x += p.vx;
-        p.y += p.vy;
+        vx *= damping;
+        vy *= damping;
+        px += vx;
+        py += vy;
+        vxArr[i] = vx;
+        vyArr[i] = vy;
+        xArr[i] = px;
+        yArr[i] = py;
 
-        // Twinkle & scroll fade
+        // Subtle luminous twinkle & scroll fade
         const twinkle = prefersReducedMotion
           ? 0
-          : Math.sin(t * p.twinkleSpeed + p.phase) * (p.isAmbient ? 0.16 : 0.08);
-        const alpha = Math.max(
-          0,
-          Math.min(1, (p.alpha + twinkle + hoverBoost * 0.35) * (1 - scrollWarp * 0.68))
-        );
+          : Math.sin(t * twinkleArr[i] + phaseArr[i]) * (isAmb ? 0.15 : 0.055);
+        let alpha = (alphaArr[i] + twinkle + hoverBoost * 0.35) * scrollFade;
         if (alpha <= 0.02) continue;
+        if (alpha > 1) alpha = 1;
 
-        const scaleBoost = 1 + hoverBoost * 0.42 + scrollWarp * 0.25;
-        const tilePx = Math.max(1.3, cellSize * p.size * scaleBoost);
+        const scaleBoost = 1 + hoverBoost * 0.38 + scrollWarp * 0.22;
+        const tilePx = Math.max(1.15, cellSize * sizeArr[i] * scaleBoost);
         const half = tilePx * 0.5;
 
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = hoverBoost > 0.45 ? '#fef3c7' : p.color;
-
-        // Micro-tile square with crisp rounded pixel look
-        if (tilePx >= 4.2) {
-          ctx.fillRect(p.x - half, p.y - half, tilePx, tilePx);
-          // Subtle luminous inner highlight on brighter tiles (mimics tiny glowing UI thumbnails)
-          if (p.size > 0.72 && !p.isAmbient) {
-            ctx.globalAlpha = alpha * 0.35;
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(p.x - half + 0.8, p.y - half + 0.8, tilePx * 0.42, tilePx * 0.42);
-          }
-        } else {
-          ctx.fillRect(p.x - half, p.y - half, tilePx, tilePx);
+        const fillCol = hoverBoost > 0.45
+          ? '#fef3c7'
+          : (isFlatFormat ? palette[colorIdxArr[i]] : legacyColors[i]);
+        if (fillCol !== lastColor) {
+          ctx.fillStyle = fillCol;
+          lastColor = fillCol;
         }
+        ctx.globalAlpha = alpha;
+        ctx.fillRect(px - half, py - half, tilePx, tilePx);
       }
 
       ctx.globalAlpha = 1;
