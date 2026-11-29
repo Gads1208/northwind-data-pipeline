@@ -2787,6 +2787,7 @@ body {
   height: 34px;
   border-radius: 50%;
   object-fit: cover;
+  object-position: 49% 22%;
   border: 1.5px solid rgba(56, 189, 248, 0.55);
   box-shadow: 0 0 14px rgba(99, 102, 241, 0.35);
   flex-shrink: 0;
@@ -3192,6 +3193,7 @@ body {
   height: 38px;
   border-radius: 50%;
   object-fit: cover;
+  object-position: 49% 22%;
   border: 1.5px solid rgba(56, 189, 248, 0.55);
   flex-shrink: 0;
 }
