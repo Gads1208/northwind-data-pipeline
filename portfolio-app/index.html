@@ -9,11 +9,17 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600;1,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- Barra de Progresso de Rolagem Neon -->
+  <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+
+  <!-- Aura Spotlight Interativa do Cursor (Desktop) -->
+  <div class="cursor-spotlight" id="cursorSpotlight" aria-hidden="true"></div>
+
   <!-- Canvas de Estrelas Espaciais (Parallax & Twinkle) -->
   <canvas id="starfieldCanvas"></canvas>
 
@@ -25,9 +31,12 @@
   <!-- Navbar -->
   <header class="navbar" id="navbar">
     <div class="container nav-container">
-      <a href="#hero" class="nav-logo">
-        <span class="logo-symbol">&lt;/&gt;</span>
-        <span class="logo-text">GUILHERME<span class="text-accent">.</span><span class="text-sub">DATA&amp;AI</span></span>
+      <a href="#hero" class="nav-logo nav-brand-profile">
+        <img src="assets/guilherme-portrait-dark.png" alt="Guilherme Antunes" class="nav-avatar-img" width="34" height="34" />
+        <div class="nav-brand-stack">
+          <span class="logo-text">GUILHERME<span class="text-accent">.</span><span class="text-sub">DATA&amp;AI</span></span>
+          <span class="nav-availability"><span class="avail-dot"></span>Disponível para projetos</span>
+        </div>
       </a>
 
       <nav class="nav-menu" id="navMenu">
@@ -143,6 +152,7 @@
           </div>
         </div>
 
+        <button type="button" id="navAiGuideBtn" class="btn btn-ai-nav btn-sm magnetic-btn" title="Abrir Guia IA do Portfólio">✨ Guia IA</button>
         <a href="analytics.html" class="btn btn-outline btn-sm" title="Abrir Dashboard de Acessos e Telemetria do Portfólio (Atalho: Shift+A)">📊 Acessos</a>
         <a href="#contact" class="btn btn-outline btn-sm">Contato</a>
       </div>
@@ -156,73 +166,111 @@
   </header>
 
   <main>
-    <!-- Hero Section -->
-    <section class="hero-section" id="hero">
-      <div class="container hero-container">
-        <div class="hero-content">
-          <div class="hero-tag">
-            <span class="tag-icon">⚡</span>
-            <span>GUILHERME ANTUNES DA SILVA &bull; BELO HORIZONTE, MG</span>
-          </div>
+    <!-- Editorial Mosaic Hero Section (Vadim Carazan Inspired) -->
+    <section class="editorial-hero" id="hero">
+      <!-- Animated Calligraphic SVG Signature Behind Mosaic Portrait -->
+      <svg class="hero-signature-svg" viewBox="0 0 1440 760" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path
+          class="signature-stroke-path"
+          d="M 110 470 C 40 380, 120 285, 290 250 C 460 215, 520 145, 420 100 C 370 190, 315 390, 295 570 M 220 355 C 430 295, 675 210, 880 180 C 940 172, 955 245, 920 315 C 975 255, 1020 205, 1070 215 C 1105 222, 1090 290, 1135 288 C 1185 285, 1225 145, 1285 110 C 1335 80, 1375 165, 1345 250"
+          stroke="url(#sigGrad)"
+          stroke-width="2.1"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <defs>
+          <linearGradient id="sigGrad" x1="0%" y1="50%" x2="100%" y2="30%">
+            <stop offset="0%" stop-color="#94a3b8" stop-opacity="0.55" />
+            <stop offset="50%" stop-color="#e2e8f0" stop-opacity="0.32" />
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.52" />
+          </linearGradient>
+        </defs>
+      </svg>
 
-          <h1 class="hero-title">
-            Especialista &amp; Líder Técnico em <span class="gradient-text">Engenharia de Dados &amp; IA Generativa</span>
-          </h1>
+      <!-- Interactive 60fps Micro-Tile Portrait Canvas -->
+      <canvas id="portraitMosaicCanvas" class="portrait-mosaic-canvas" aria-label="Retrato em mosaico interativo de Guilherme Antunes"></canvas>
 
-          <p class="hero-subtitle">
-            Sólida bagagem em governança, arquitetura moderna 
-            <strong>(Lakehouse / Medallion com Databricks, dbt e Airflow)</strong>, orquestração de <strong>Agentes de IA</strong> com segurança e suporte à tomada de decisão do nível operacional ao <strong>C-level</strong>.
+      <!-- Top Ambient Pill -->
+      <div class="editorial-hero-top">
+        <span class="editorial-top-pill">
+          <span class="avail-dot"></span>
+          ENGENHARIA DE DADOS &bull; LAKEHOUSE &bull; IA GENERATIVA &bull; BELO HORIZONTE, MG
+        </span>
+      </div>
+
+      <!-- Lower Editorial Content Overlay (Bio Left + Magnetic CTAs Right + Full-Bleed Serif Title) -->
+      <div class="editorial-hero-bottom">
+        <div class="editorial-meta-row">
+          <p class="editorial-intro-copy">
+            Especialista &amp; Líder Técnico em <strong>Engenharia de Dados &amp; IA Generativa</strong>.
+            Arquitetura Lakehouse (AWS, Databricks, dbt, Airflow) e orquestração segura de Agentes MCP em produção.
+            <em>Role para explorar os projetos ou pergunte à IA.</em>
           </p>
 
-          <div class="hero-cta-group">
-            <a href="https://northwind-data-pipeline.onrender.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-glow">
-              <span>🚀 Painel Northwind (BI + IA)</span>
-              <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
-            </a>
-            <a href="https://t.me/Guilherme_northwind_bot" target="_blank" rel="noopener noreferrer" class="btn btn-telegram">
-              <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.458c.538-.196 1.006.128.832.943z"/></svg>
-              <span>💬 Chatbot Telegram (OpenClaw)</span>
-            </a>
-            <a href="https://car-price-predictor-cjac.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn btn-neural">
-              <span>🚗 Car Price AI (ML)</span>
-              <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
-            </a>
-            <a href="https://northwind-market-jev.onrender.com" target="_blank" rel="noopener noreferrer" class="btn btn-jev">
-              <span>🛍️ Loja Northwind (Jev IA)</span>
-              <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
-            </a>
-            <a href="https://repo-change-summary.onrender.com" target="_blank" rel="noopener noreferrer" class="btn btn-gitdigest">
-              <span>📄 GitDigest (PDF + IA)</span>
-              <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
-            </a>
-            <a href="#telegram-bot" class="btn btn-secondary">
-              <span>Explorar Projetos</span>
-              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 9l-7 7-7-7"/></svg>
-            </a>
-            <a href="https://github.com/Gads1208" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-              <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-              <span>GitHub</span>
+          <div class="editorial-hero-actions">
+            <button type="button" id="heroAiGuideBtn" class="editorial-pill-btn editorial-pill-ai magnetic-btn">
+              <span>✨ Explorar com IA</span>
+            </button>
+            <a href="#projects-launchbar" class="editorial-pill-btn magnetic-btn">
+              <span>Explorar projetos</span>
+              <span class="pill-arrow-circle" aria-hidden="true">↓</span>
             </a>
           </div>
+        </div>
 
-          <!-- Live Metrics Grid -->
-          <div class="metrics-strip">
-            <div class="metric-card">
-              <div class="metric-number">14</div>
-              <div class="metric-label">Páginas de BI Interativo</div>
-            </div>
-            <div class="metric-card">
-              <div class="metric-number">5</div>
-              <div class="metric-label">Agentes de IA Orquestrados</div>
-            </div>
-            <div class="metric-card">
-              <div class="metric-number">16+</div>
-              <div class="metric-label">Testes de Dados (dbt)</div>
-            </div>
-            <div class="metric-card">
-              <div class="metric-number">100%</div>
-              <div class="metric-label">Docker Microserviços</div>
-            </div>
+        <h1 class="editorial-display-name" aria-label="Guilherme Antunes">
+          Guilherme Antunes
+        </h1>
+      </div>
+    </section>
+
+    <!-- Quick-Launch Live Projects & Executive Metrics Strip -->
+    <section class="launchbar-section" id="projects-launchbar">
+      <div class="container">
+        <div class="hero-cta-group launchbar-cta-group">
+          <a href="https://northwind-data-pipeline.onrender.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-glow magnetic-btn">
+            <span>🚀 Painel Northwind (BI + IA)</span>
+            <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </a>
+          <a href="https://t.me/Guilherme_northwind_bot" target="_blank" rel="noopener noreferrer" class="btn btn-telegram magnetic-btn">
+            <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.458c.538-.196 1.006.128.832.943z"/></svg>
+            <span>💬 Chatbot Telegram (OpenClaw)</span>
+          </a>
+          <a href="https://car-price-predictor-cjac.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn btn-neural magnetic-btn">
+            <span>🚗 Car Price AI (ML)</span>
+            <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </a>
+          <a href="https://northwind-market-jev.onrender.com" target="_blank" rel="noopener noreferrer" class="btn btn-jev magnetic-btn">
+            <span>🛍️ Loja Northwind (Jev IA)</span>
+            <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </a>
+          <a href="https://repo-change-summary.onrender.com" target="_blank" rel="noopener noreferrer" class="btn btn-gitdigest magnetic-btn">
+            <span>📄 GitDigest (PDF + IA)</span>
+            <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </a>
+          <a href="https://github.com/Gads1208" target="_blank" rel="noopener noreferrer" class="btn btn-outline magnetic-btn">
+            <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+
+        <!-- Live Metrics Grid -->
+        <div class="metrics-strip">
+          <div class="metric-card">
+            <div class="metric-number">14</div>
+            <div class="metric-label">Páginas de BI Interativo</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-number">5</div>
+            <div class="metric-label">Projetos em Produção</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-number">16+</div>
+            <div class="metric-label">Testes de Dados (dbt)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-number">95%+</div>
+            <div class="metric-label">Acurácia Guia IA &amp; AST</div>
           </div>
         </div>
       </div>
@@ -1030,7 +1078,9 @@
         <div class="about-card">
           <!-- Profile Header -->
           <div class="about-profile-header">
-            <div class="avatar-monogram">GA</div>
+            <div class="avatar-photo-ring">
+              <img src="assets/guilherme-portrait-dark.png" alt="Foto de Guilherme Antunes da Silva" class="avatar-photo-img" width="84" height="84" loading="lazy" />
+            </div>
             <div class="profile-meta">
               <h2 class="profile-name">Guilherme Antunes da Silva</h2>
               <span class="profile-role">Especialista &amp; Líder Técnico em Engenharia &amp; Analytics de Dados</span>
@@ -1309,7 +1359,55 @@
     </div>
   </div>
 
+  <!-- Integrated Floating AI Concierge Button & Drawer -->
+  <button type="button" id="portfolioAiFab" class="ai-fab-btn magnetic-btn" aria-label="Abrir Guia de IA do Portfólio">
+    <span class="ai-fab-pulse" aria-hidden="true"></span>
+    <span class="ai-fab-icon">✨</span>
+    <span class="ai-fab-label">Guia IA</span>
+  </button>
+
+  <aside id="portfolioAiDrawer" class="ai-drawer" aria-hidden="true" aria-label="Assistente de IA do Portfólio">
+    <div class="ai-drawer-header">
+      <div class="ai-drawer-identity">
+        <img src="assets/guilherme-portrait-dark.png" alt="Guia IA Guilherme" class="ai-drawer-avatar" width="38" height="38" />
+        <div>
+          <div class="ai-drawer-title-row">
+            <h4>Guia IA &bull; Guilherme Antunes</h4>
+            <span class="ai-live-badge"><span class="avail-dot"></span>Online</span>
+          </div>
+          <p class="ai-drawer-sub">Navegação guiada + Q&amp;A sobre carreira &amp; projetos</p>
+        </div>
+      </div>
+      <button type="button" id="portfolioAiClose" class="email-modal-close" aria-label="Fechar assistente de IA">&times;</button>
+    </div>
+
+    <div id="portfolioAiMessages" class="ai-drawer-messages"></div>
+
+    <div id="portfolioAiChips" class="ai-drawer-chips">
+      <button type="button" class="ai-quick-prompt" data-prompt="Quais projetos foram criados?">🚀 5 Projetos</button>
+      <button type="button" class="ai-quick-prompt" data-prompt="Qual a experiência atual na Drogaria Araujo?">💼 Cargo Atual</button>
+      <button type="button" class="ai-quick-prompt" data-prompt="Me mostre a arquitetura do Northwind">🏗️ Arquitetura MCP</button>
+      <button type="button" class="ai-quick-prompt" data-prompt="Qual a formação acadêmica e certificações?">🎓 Formação</button>
+      <button type="button" class="ai-quick-prompt" data-prompt="Quero enviar um e-mail para Guilherme">✉️ Enviar E-mail</button>
+    </div>
+
+    <form id="portfolioAiForm" class="ai-drawer-form">
+      <input
+        type="text"
+        id="portfolioAiInput"
+        placeholder="Pergunte sobre Guilherme, projetos ou peça para navegar..."
+        autocomplete="off"
+      />
+      <button type="submit" class="ai-send-btn" aria-label="Enviar mensagem">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </form>
+  </aside>
+
+  <script src="portrait-mosaic-data.js"></script>
+  <script src="portrait-hero.js"></script>
   <script src="app.js"></script>
+  <script src="portfolio-ai.js"></script>
   <script src="telemetry.js"></script>
 </body>
 </html>

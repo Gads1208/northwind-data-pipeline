@@ -1,0 +1,14 @@
+{
+  "name": "guilherme-antunes-portfolio",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portfólio Interativo Editorial de Engenharia de Dados & IA Generativa — Guilherme Antunes da Silva (Vercel + Node.js Serverless AI Guide)",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx vercel dev"
+  }
+}
