@@ -1,0 +1,19 @@
+# Ignore unrelated data pipeline & backend directories on Vercel deployments
+.env
+.env.*
+.venv
+airflow
+apps
+dbt
+docs
+infra
+northwind_analysis
+postgres
+scripts
+tests
+Dockerfile
+docker-compose.yml
+Makefile
+render.yaml
+setup.sh
+gcp-key.json*
