@@ -1239,7 +1239,7 @@
             <span>GitHub: Gads1208</span>
           </a>
 
-          <a href="mailto:gads1208@gmail.com" class="contact-btn">
+          <a href="mailto:gads1208@gmail.com?subject=Contato%20via%20Portf%C3%B3lio%20-%20Guilherme%20Antunes" id="emailContactBtn" class="contact-btn" aria-haspopup="dialog" aria-controls="emailModal">
             <svg class="contact-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
             <span>gads1208@gmail.com</span>
           </a>
@@ -1265,6 +1265,49 @@
       </div>
     </div>
   </footer>
+
+  <!-- Email Compose Modal -->
+  <div class="email-modal-backdrop" id="emailModal" role="dialog" aria-modal="true" aria-labelledby="emailModalTitle" hidden>
+    <div class="email-modal">
+      <div class="email-modal-header">
+        <div>
+          <span class="email-modal-badge">CONTATO DIRETO</span>
+          <h3 id="emailModalTitle" class="email-modal-title">Enviar E-mail</h3>
+        </div>
+        <button type="button" class="email-modal-close" id="emailModalClose" aria-label="Fechar janela de e-mail">&times;</button>
+      </div>
+
+      <div class="email-copy-row">
+        <div class="email-address-pill">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>gads1208@gmail.com</span>
+        </div>
+        <button type="button" class="email-copy-btn" id="copyEmailBtn">📋 Copiar e-mail</button>
+      </div>
+
+      <div class="email-form-group">
+        <label for="emailSubjectInput">Assunto</label>
+        <input type="text" id="emailSubjectInput" value="Contato via Portfólio — Engenharia de Dados &amp; IA" placeholder="Assunto da mensagem" />
+      </div>
+
+      <div class="email-form-group">
+        <label for="emailBodyInput">Mensagem (opcional)</label>
+        <textarea id="emailBodyInput" rows="3" placeholder="Olá Guilherme, vi seu portfólio e gostaria de conversar sobre..."></textarea>
+      </div>
+
+      <div class="email-actions-grid">
+        <a id="openGmailBtn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=gads1208@gmail.com" target="_blank" rel="noopener noreferrer" class="email-action-btn email-action-gmail">
+          <span>✉️ Abrir no Gmail (Web)</span>
+        </a>
+        <a id="openOutlookBtn" href="https://outlook.live.com/mail/0/deeplink/compose?to=gads1208@gmail.com" target="_blank" rel="noopener noreferrer" class="email-action-btn email-action-outlook">
+          <span>📨 Abrir no Outlook (Web)</span>
+        </a>
+        <a id="openMailtoBtn" href="mailto:gads1208@gmail.com" class="email-action-btn email-action-default">
+          <span>💻 App de E-mail Padrão</span>
+        </a>
+      </div>
+    </div>
+  </div>
 
   <script src="app.js"></script>
   <script src="telemetry.js"></script>

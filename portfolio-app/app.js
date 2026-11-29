@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initShowcaseTabs();
   initArchitectureInspector();
   initSimulator();
+  initEmailModal();
 });
 
 /* ==========================================================================
@@ -602,4 +603,102 @@ function initSimulator() {
 
   // Run initial simulation
   runSimulation('top_customers');
+}
+
+/* ==========================================================================
+   5. Email Contact Modal (Gmail Web, Outlook Web, Mailto & Copy)
+   ========================================================================== */
+function initEmailModal() {
+  const triggerBtn = document.getElementById('emailContactBtn');
+  const modal = document.getElementById('emailModal');
+  const closeBtn = document.getElementById('emailModalClose');
+  const copyBtn = document.getElementById('copyEmailBtn');
+  const subjectInput = document.getElementById('emailSubjectInput');
+  const bodyInput = document.getElementById('emailBodyInput');
+  const gmailBtn = document.getElementById('openGmailBtn');
+  const outlookBtn = document.getElementById('openOutlookBtn');
+  const mailtoBtn = document.getElementById('openMailtoBtn');
+
+  if (!triggerBtn || !modal) return;
+
+  const EMAIL = 'gads1208@gmail.com';
+
+  function syncComposeLinks() {
+    const su = encodeURIComponent((subjectInput && subjectInput.value.trim()) || 'Contato via Portfólio — Guilherme Antunes');
+    const body = encodeURIComponent((bodyInput && bodyInput.value.trim()) || '');
+
+    if (gmailBtn) {
+      gmailBtn.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${su}${body ? `&body=${body}` : ''}`;
+    }
+    if (outlookBtn) {
+      outlookBtn.href = `https://outlook.live.com/mail/0/deeplink/compose?to=${EMAIL}&subject=${su}${body ? `&body=${body}` : ''}`;
+    }
+    if (mailtoBtn) {
+      mailtoBtn.href = `mailto:${EMAIL}?subject=${su}${body ? `&body=${body}` : ''}`;
+    }
+  }
+
+  function openModal() {
+    syncComposeLinks();
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  triggerBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    openModal();
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closeModal);
+  }
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      closeModal();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.hidden) {
+      closeModal();
+    }
+  });
+
+  if (subjectInput) subjectInput.addEventListener('input', syncComposeLinks);
+  if (bodyInput) bodyInput.addEventListener('input', syncComposeLinks);
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(EMAIL);
+        } else {
+          const temp = document.createElement('textarea');
+          temp.value = EMAIL;
+          temp.style.position = 'fixed';
+          temp.style.opacity = '0';
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          document.body.removeChild(temp);
+        }
+        copyBtn.textContent = '✓ E-mail copiado!';
+        copyBtn.classList.add('copied');
+        setTimeout(() => {
+          copyBtn.textContent = '📋 Copiar e-mail';
+          copyBtn.classList.remove('copied');
+        }, 2500);
+      } catch (_) {
+        copyBtn.textContent = EMAIL;
+      }
+    });
+  }
+
+  syncComposeLinks();
 }
