@@ -3045,8 +3045,9 @@ body {
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
+  object-position: 49% 22%;
   display: block;
-  background: #05070e;
+  background: #0a0908;
 }
 
 /* 3D Tilt Holographic Sheen & Scroll-Reveal FX */
